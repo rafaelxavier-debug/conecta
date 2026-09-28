@@ -1,0 +1,46 @@
+image: ghcr.io/cirruslabs/flutter:3.41.7
+
+definitions:
+  caches:
+    flutter: ~/.pub-cache
+    gradle: ~/.gradle
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Build Homolog
+          size: 2x
+          caches:
+            - flutter
+            - gradle
+          script:
+            - |
+              BASE_VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+              BUILD_NUMBER=$BITBUCKET_BUILD_NUMBER
+              sed -i "s/^version:.*/version: $BASE_VERSION+$BUILD_NUMBER/" pubspec.yaml
+              echo "📦 Version: $BASE_VERSION+$BUILD_NUMBER"
+
+            - FLAVOR=motochefe ./scripts/build_homolog.sh
+            - FLAVOR=aride ./scripts/build_homolog.sh
+          artifacts:
+            - build/app/outputs/flutter-apk/*.apk
+            - build/app/outputs/bundle/release/*.aab
+
+      - step:
+          name: Deploy → Firebase
+          deployment: staging
+          script:
+            # Motochefe
+            - |
+              APP_NAME=Motochefe \
+              APK_NAME=app-motochefe-debug.apk \
+              FIREBASE_APP_ID=$FIREBASE_APP_ID_MOTOCHEFE \
+              ./scripts/deploy_firebase.sh
+
+            # Aride
+            - |
+              APP_NAME=Aride \
+              APK_NAME=app-aride-debug.apk \
+              FIREBASE_APP_ID=$FIREBASE_APP_ID_ARIDE \
+              ./scripts/deploy_firebase.sh

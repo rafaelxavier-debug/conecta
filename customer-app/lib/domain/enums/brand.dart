@@ -1,0 +1,1 @@
+enum Brand { aride, motochefe }

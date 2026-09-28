@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "200825580180",
+    "project_id": "aride-customer-app",
+    "storage_bucket": "aride-customer-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200825580180:android:b9bf906d0b106ca44f6281",
+        "android_client_info": {
+          "package_name": "br.com.aride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNO9qIUYtG6YCEilGzIjn8rTLTVMmQhTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200825580180:android:8b6ba343cdeab04b4f6281",
+        "android_client_info": {
+          "package_name": "br.com.aride.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNO9qIUYtG6YCEilGzIjn8rTLTVMmQhTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200825580180:android:9a7062c88301062d4f6281",
+        "android_client_info": {
+          "package_name": "br.com.aride.motochefe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNO9qIUYtG6YCEilGzIjn8rTLTVMmQhTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200825580180:android:d9faa502c45506354f6281",
+        "android_client_info": {
+          "package_name": "br.com.motochefebrasil.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNO9qIUYtG6YCEilGzIjn8rTLTVMmQhTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

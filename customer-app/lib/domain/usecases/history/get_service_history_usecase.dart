@@ -1,0 +1,24 @@
+import 'package:dartz/dartz.dart';
+
+import 'package:aride/core/errors/error_handler.dart';
+import 'package:aride/core/errors/failure.dart';
+import 'package:aride/domain/entities/service_history_item.dart';
+import 'package:aride/domain/repositories/service_history_repository.dart';
+import 'package:aride/domain/usecases/usecase.dart';
+
+class GetServiceHistoryUseCase extends UseCase<List<ServiceHistoryItem>, NoParams> {
+	final ServiceHistoryRepository _repository;
+
+	GetServiceHistoryUseCase(this._repository);
+
+	@override
+	Future<Either<Failure, List<ServiceHistoryItem>>> run(NoParams noParams) async {
+		try {
+			final List<ServiceHistoryItem> items = await _repository.getHistory();
+
+			return Right(items);
+		} catch (error) {
+			return Left(ErrorHandler.handle(error));
+		}
+	}
+}

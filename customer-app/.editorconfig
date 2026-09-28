@@ -1,0 +1,11 @@
+root = true
+
+[*]
+indent_style = tab
+indent_size = 4
+insert_spaces = false
+end_of_line = lf
+charset = utf-8
+
+[*.dart]
+indent_style = tab

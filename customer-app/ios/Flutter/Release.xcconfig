@@ -1,0 +1,5 @@
+#include "Pods/Target Support Files/Pods-aride/Pods-aride.release.xcconfig"
+#include "Pods/Target Support Files/Pods-aride/Pods-aride.profile.xcconfig"
+#include "Pods/Target Support Files/Pods-motochefe/Pods-motochefe.release.xcconfig"
+#include "Pods/Target Support Files/Pods-motochefe/Pods-motochefe.profile.xcconfig"
+#include "Generated.xcconfig"
