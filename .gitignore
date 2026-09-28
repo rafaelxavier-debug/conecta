@@ -1,0 +1,27 @@
+# Dependencias e builds
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Artefatos pesados
+*.tgz
+*.zip
+*.apk
+
+# SO / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

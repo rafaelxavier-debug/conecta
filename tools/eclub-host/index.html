@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://motochefe.staging.eclubapp.com https://motochefe.eclubapp.com http://motochefe.localhost:3000; base-uri 'none'; form-action 'none'">
+<title>e-Club MotoChefe</title>
+<style>
+	* { margin: 0; box-sizing: border-box; }
+	html, body { height: 100%; background: #0b0b0c; }
+	iframe { border: 0; width: 100%; height: 100%; display: block; background: #0b0b0c; }
+</style>
+</head>
+<body>
+<iframe id="eclub" src="about:blank" allow="clipboard-write"></iframe>
+
+<script>
+// Página host do e-Club (protocolo-iframe.md).
+// Token vem do app Conecta via window.receiveHostToken; eventos ECLUB_*
+// são repassados ao app pelo JavaScriptChannel "EClubBridge".
+(function () {
+	'use strict';
+
+	var SOURCE = 'host-eclub-bridge';
+
+	var ECLUB_URLS = {
+		staging: 'https://motochefe.staging.eclubapp.com/',
+		production: 'https://motochefe.eclubapp.com/',
+		local: 'http://motochefe.localhost:3000/'
+	};
+
+	var DEFAULT_ENV = 'production';
+
+	var env = new URLSearchParams(location.search).get('env');
+	var eclubUrl = ECLUB_URLS[env] || ECLUB_URLS[DEFAULT_ENV];
+	var eclubOrigin = new URL(eclubUrl).origin;
+
+	var frame = document.getElementById('eclub');
+	var token = null;
+	var eclubReady = false;
+
+	frame.src = eclubUrl;
+
+	window.receiveHostToken = function (jwt) {
+		if (typeof jwt !== 'string' || !jwt) return;
+
+		token = jwt;
+		sendAuthIfPossible();
+	};
+
+	function sendAuthIfPossible() {
+		if (!token || !eclubReady) return;
+
+		frame.contentWindow.postMessage(
+			{ source: SOURCE, name: 'HOST_AUTH', data: { token: token } },
+			eclubOrigin
+		);
+	}
+
+	function forwardToApp(envelope) {
+		var raw = JSON.stringify(envelope);
+
+		if (window.EClubBridge && window.EClubBridge.postMessage) {
+			window.EClubBridge.postMessage(raw);
+		} else {
+			console.log('[eclub-host]', raw);
+		}
+	}
+
+	window.addEventListener('message', function (event) {
+		if (event.origin !== eclubOrigin) return;
+
+		var message = event.data;
+		if (!message || message.source !== SOURCE || typeof message.name !== 'string') return;
+
+		if (message.name === 'ECLUB_READY') {
+			eclubReady = true;
+			sendAuthIfPossible();
+			return;
+		}
+
+		if (message.name.indexOf('ECLUB_') === 0) {
+			forwardToApp(message);
+		}
+	});
+})();
+</script>
+</body>
+</html>

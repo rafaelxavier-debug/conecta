@@ -1,0 +1,860 @@
+{
+ "refs": [
+  {
+   "references": [
+    {
+     "app": "Tesla",
+     "screen": "Service hub — car render + Request Service",
+     "mobbin_url": "https://mobbin.com/screens/863d9293-508b-4d6c-b102-33567304c660",
+     "image_url": "https://mobbin.com/api/mcp/short/6mblecsm",
+     "why_premium": "Render FOTOGRÁFICO do Model 3 preto em vista lateral sobre fundo #0b0b0b, com reflexo especular na lataria e sombra de contato real; o cabo de recarga verde é o único acento de cor na tela. Abaixo, um único botão 'Request Service' em cinza-chumbo (sem cor de marca), e cinco linhas (Ask a Question, History, Video Guides, Owner's Manual, Battery Health) com ícone de 20px, label em Inter-like 17pt e chevron — SEM cards, SEM preenchimento, só espaçamento de 56px por linha. O 'premium' vem de: material real (carro fotografado) + silêncio (um CTA) + ausência de containers.",
+     "patterns": [
+      "hero de veículo fotográfico em fundo quase preto",
+      "CTA único em tom neutro, cor de marca reservada",
+      "lista sem cards: linhas com ícone + chevron + respiro",
+      "luz/reflexo como textura, não gradiente decorativo"
+     ]
+    },
+    {
+     "app": "Tesla",
+     "screen": "Flat Tire — top-down do carro com callouts de pressão",
+     "mobbin_url": "https://mobbin.com/screens/9eb04173-56f5-49fd-8054-6e1750606c21",
+     "image_url": "https://mobbin.com/api/mcp/short/LippEJHn",
+     "why_premium": "O carro visto de cima (render escuro, quase silhueta com detalhes de vidro) ocupa 60% da tela dentro de um retângulo #151515; cada pneu é um sprite fotográfico clicável e ao lado tem '44 psi' em 15pt bold + '2 hours ago' em 11pt cinza. Linha de rodapé 'Recommended Cold Pressure: 42 psi' e botão Continue desativado (azul a 40%). O veículo É a interface: os dados estão ancorados na peça física, não numa lista. Para a scooter: bateria, freio, pneu traseiro como hotspots no render.",
+     "patterns": [
+      "veículo como diagrama interativo (hotspots por componente)",
+      "valor + timestamp relativo por ponto de dado",
+      "botão primário em estado desabilitado com opacidade, não cinza chapado"
+     ]
+    },
+    {
+     "app": "Tesla",
+     "screen": "Send to Car — mapa escuro com rota, waypoints e ETA",
+     "mobbin_url": "https://mobbin.com/screens/f514ed86-c953-4159-a7f6-2a1790d7f0de",
+     "image_url": "https://mobbin.com/api/mcp/short/6stBiIY4",
+     "why_premium": "Mapa em estilo noturno dessaturado (asfalto #2a2d33, parques verde-escuro a ~30% de saturação, água azul-petróleo), rota em azul saturado #3b82f6 e seta vermelha do veículo — só a rota e o carro têm cor viva. Bottom sheet #141414 com dois waypoints ('Car location 72%' e 'Perth City Station 68% · 6:16 PM') ligados por uma linha vertical de 2px, cada um com pill de bateria inline. CTA azul com dados embutidos: 'Send to Car · 18m · 14.7 km'. Hierarquia: mapa mudo, rota fala, botão carrega a informação.",
+     "patterns": [
+      "mapa dark custom com saturação controlada (só rota/veículo coloridos)",
+      "conector vertical entre origem e destino",
+      "CTA que carrega ETA e distância no próprio label",
+      "pills de status inline dentro da linha"
+     ]
+    },
+    {
+     "app": "Tesla",
+     "screen": "Charging Session — recibo como documento editorial",
+     "mobbin_url": "https://mobbin.com/screens/01bb5bc5-a5d5-45cd-a253-a66b3b6699e1",
+     "image_url": "https://mobbin.com/api/mcp/short/UUXxtEJs",
+     "why_premium": "Cabeçalho 'Karrinyup, WA / Aug 17, 2025 · 2:22 PM / Supercharging' com thumbnail do carro à direita; depois 'Session Details' com pares label-esquerda-cinza / valor-direita-branco ('Charging Fees 13.6440 kWh @ $0.60/kWh — $8.18', 'Energy Delivered', 'Session Time'), 'Invoice' com ícone PDF, e 'Location' com endereço + mapa Apple embutido em thumbnail 16:9 de cantos 12px. Zero cards com preenchimento — só hairlines de 1px a 10% branco separando seções. É um recibo que parece página de revista, não formulário.",
+     "patterns": [
+      "pares label/valor alinhados em colunas, sem bordas",
+      "hairline divider a 8–12% de branco em vez de cards",
+      "mapa estático embutido como thumbnail",
+      "subtítulo composto: local · data · tipo"
+     ]
+    },
+    {
+     "app": "Polestar",
+     "screen": "Exterior — Locked / Doors closed",
+     "mobbin_url": "https://mobbin.com/screens/fc1ae5b4-4bf3-4c17-b033-a6a3fd07f29e",
+     "image_url": "https://mobbin.com/api/mcp/short/0Dc8zkbm",
+     "why_premium": "Foto top-down do carro branco sobre piso cinza-carvão (#3a3a3a) com sombra suave e ícone de cadeado sobre o teto; abaixo, o STATUS é pura tipografia: 'Locked' em 28pt branco regular e 'Doors closed' em 28pt cinza #8a8a8a — duas cores, mesmo corpo, zero badge, zero pill. À direita um único botão circular de ação; no rodapé uma barra branca full-width 'Unlock' com chevron. O laranja da marca só aparece no ícone de voltar e na tab ativa (4 quadradinhos). Isto é o oposto da tela atual do Conecta onde o status aparece 3× (badge + stepper + timeline).",
+     "patterns": [
+      "status como tipografia em dois tons, sem badge",
+      "cor de marca limitada a microelementos de navegação",
+      "uma ação full-bleed em vez de pills múltiplas",
+      "fotografia top-down como hero"
+     ]
+    },
+    {
+     "app": "DoorDash",
+     "screen": "Dasher waiting for order — rail de etapas com ícones + card do entregador",
+     "mobbin_url": "https://mobbin.com/screens/2c2b008d-75ff-443e-b155-ddd33ed2151f",
+     "image_url": "https://mobbin.com/api/mcp/short/Yf1eLhoy",
+     "why_premium": "Headline 'Dasher waiting for order' em 26pt bold e logo abaixo 'Arrives between 2.37 AM–2.38 AM' com a janela de horário em bold inline. Rail horizontal com 4 nós circulares de 32px contendo ÍCONES semânticos (dasher, loja, carro, casa) — não bolinhas vazias — e a trilha preenchida em preto sólido de 4px até o nó atual. Uma frase de contexto em cinza, depois linha 'Your Dasher / Gustavo' com botões circulares de ligar e chat à direita, e 'Order details' como pill ghost. Cada etapa tem identidade visual própria; o usuário lê o rail sem ler os labels.",
+     "patterns": [
+      "stepper com ícones semânticos por nó",
+      "janela de ETA em bold inline no subtítulo",
+      "linha da pessoa (nome + ações circulares) separada do rail",
+      "ação secundária como pill ghost com chevron"
+     ]
+    },
+    {
+     "app": "Bolt Food",
+     "screen": "Arriving — timeline vertical com gutter de timestamps",
+     "mobbin_url": "https://mobbin.com/screens/9509b853-f44c-425e-81c0-c6e96efffe2c",
+     "image_url": "https://mobbin.com/api/mcp/short/J7STM3T8",
+     "why_premium": "Eyebrow 'Estimated time of delivery' em 13pt cinza centralizado, depois 'Arriving' em 40pt light — o estado atual é a palavra gigante. Timeline vertical com os horários ('2:10pm', '2:11pm', '2:14pm', '2:21pm') numa coluna à esquerda alinhada à direita, nós de check verde de 22px ligados por linha contínua verde de 2px, e o nó atual vazado (anel) sem timestamp. Cada evento em uma frase completa ('A courier has been assigned to your order'). O gutter de timestamps é o que a timeline atual do Conecta não tem — lá o horário fica à direita, competindo com o título.",
+     "patterns": [
+      "estado atual como display type (36–44pt)",
+      "coluna de timestamps à esquerda, alinhada à direita",
+      "nó atual = anel vazado; concluídos = check preenchido",
+      "eventos como frases, não labels de uma palavra"
+     ]
+    },
+    {
+     "app": "Blinkit",
+     "screen": "Live Activity — scooter amarela + barra de progresso com rider",
+     "mobbin_url": "https://mobbin.com/screens/bfa60000-4fde-4f33-8d56-799d8bd7ce64",
+     "image_url": "https://mobbin.com/api/mcp/short/FuL4cuku",
+     "why_premium": "Cartão preto de lock screen: 'Order is on the way' em 13pt cinza e 'Arriving in 9 mins' em 22pt bold branco; barra de progresso verde com um ícone de motoboy que VIAJA sobre a trilha; à direita, ilustração 3D de um entregador numa scooter AMARELA com baú amarelo. É literalmente a paleta MotoChefe (preto + amarelo) usada como personagem, não como botão. Mostra que a moto em 3D com luz real pode ser a assinatura visual do app, inclusive fora dele (Live Activity / Dynamic Island / notificação).",
+     "patterns": [
+      "Live Activity com ETA em bold e barra de progresso",
+      "ícone do veículo se deslocando sobre a trilha",
+      "render 3D do veículo como mascote da marca",
+      "amarelo como objeto, não como superfície de botão"
+     ]
+    },
+    {
+     "app": "Waymo",
+     "screen": "See you in 2 min — ETA + identidade do carro",
+     "mobbin_url": "https://mobbin.com/screens/bcef1606-d673-45fe-b73a-692110879fef",
+     "image_url": "https://mobbin.com/api/mcp/short/Y76ORIft",
+     "why_premium": "No mapa, um chip 'PICKUP / 2 MIN / Options' flutua perto do pin com raio azul pulsante. Sheet com 'See you in 2 min' em 28pt (fonte geométrica com contraste) e 'Car will wait 5 min' em cinza — contagem + tolerância numa linha. Botão outline 'Find my pickup'. Card 'Your car' com 'Plate 75251X3 / 4 riders max / Unlock with the app' ao lado do render do Jaguar com badge 'JL' no teto — o identificador físico do veículo virou elemento de UI. Para o Conecta: placa/chassi da scooter + foto do mecânico como 'Seu técnico'.",
+     "patterns": [
+      "chip de ETA ancorado no mapa",
+      "headline com contagem regressiva + tolerância",
+      "identificador do veículo (placa/badge) como componente",
+      "render do veículo com badge de identificação"
+     ]
+    },
+    {
+     "app": "inDrive",
+     "screen": "Driver is arriving — card do motorista em dark com CTAs circulares",
+     "mobbin_url": "https://mobbin.com/screens/113fb024-c488-484a-b8e6-64bd66b8f93c",
+     "image_url": "https://mobbin.com/api/mcp/short/Mv223Sua",
+     "why_premium": "Mapa reduzido a um pattern de ruas em cinza-escuro (#1a1a1a sobre #0f0f0f) — informação zero, textura total. Banner roxo 'Your driver has Platinum status'. Sheet #1c1c1e: 'Driver is arriving in ~1 min' 22pt bold, 'White Chevrolet Aveo', placa em caixa escura com borda à direita. Linha com avatar circular do motorista + badge de rating '4.98' flutuante, e dois botões CIRCULARES de 56px em lima (#c8f24a) 'Contact driver' / 'Safety' com label abaixo. Campo 'Any pickup notes for driver?' em cinza. A cor de acento aparece só em 2 círculos — e por isso grita.",
+     "patterns": [
+      "mapa como textura dessaturada atrás do sheet",
+      "card da pessoa: avatar + rating badge + veículo + placa",
+      "ações como círculos coloridos com label abaixo",
+      "acento limitado a 2 elementos na tela"
+     ]
+    },
+    {
+     "app": "Resy",
+     "screen": "Search availability — sheet de reserva dark com eyebrow e wheel",
+     "mobbin_url": "https://mobbin.com/screens/21e8a10b-b139-48c6-ab0c-fb6126723a24",
+     "image_url": "https://mobbin.com/api/mcp/short/mg5KkjQU",
+     "why_premium": "Sheet #1c1c1c sobre foto do restaurante escurecida. Eyebrow 'SEARCH AVAILABILITY' em 11pt uppercase com tracking ~8% em cinza. 'Guests' com seletores circulares (o ativo branco, resto transparente). 'Date — Sat Oct 12' e 'Time — 11:00 AM' como linhas label/valor com hairline. Abaixo, wheel picker iOS com a opção selecionada num retângulo #2c2c2e de cantos 8px e as outras esmaecidas. Botão 'Search' em cinza-chumbo. Nada é amarelo-neon; a seleção é branco-sobre-preto. Para 'Agendar serviço': trocar o grid de 31 dias + 8 pills por data/horário como linhas de formulário e um wheel.",
+     "patterns": [
+      "eyebrow uppercase letter-spaced",
+      "seleção = branco sólido, não cor de marca",
+      "wheel picker para horário em vez de grid de pills",
+      "linhas label/valor com hairline como campos"
+     ]
+    },
+    {
+     "app": "Posh",
+     "screen": "Purchase ticket — Total Due como hero tipográfico",
+     "mobbin_url": "https://mobbin.com/screens/eb965762-076e-4c8b-b9ac-77156c322cc9",
+     "image_url": "https://mobbin.com/api/mcp/short/AgfUiEjh",
+     "why_premium": "Fundo #0a0a0a; título do evento em 26pt regular centralizado com local/data em 12pt cinza. Card #1c1c1e de cantos 16px: '1x Vendor Shopping Only / $3' com stepper quadrado '1', 'Service fee / $1.29' com ícone (i), hairline, 'Total Due' em 13pt cinza e '$4.29' em 40pt bold branco — o total é o maior elemento da tela e está DENTRO do card, não num rodapé amarelo. Botão 'Purchase ticket' rosa full-width, 'Back' como texto. A tela de orçamento atual repete o total duas vezes (card + barra amarela); aqui aparece uma vez, grande.",
+     "patterns": [
+      "total como display type dentro do card de itens",
+      "linha de taxa com ícone (i) explicativo",
+      "stepper de quantidade como quadrado discreto",
+      "CTA único abaixo, sem duplicar o valor"
+     ]
+    }
+   ],
+   "insights": [
+    "MATERIAL, não linha: a maior diferença entre o Conecta atual e Tesla/Polestar/Rivian/Blinkit é que o veículo é um render fotográfico (reflexo especular, sombra de contato, luz lateral) sobre fundo quase preto — nunca um line-art branco com glow amarelo atrás. Substituir o sprite de traço da scooter por um render 3D (ou foto recortada) da Super Soco com iluminação de estúdio escura; o amarelo entra como material (baú, detalhe da carenagem), não como blob de luz.",
+    "O STATUS é dito UMA vez, grande, em tipografia: Polestar escreve 'Locked / Doors closed' em 28pt dois tons; Bolt Food escreve 'Arriving' em 40pt. A home atual diz 'Em execução' três vezes (badge amarelo + stepper + label). Regra: um display-type para o estado (32–40pt), um subtítulo cinza com ETA/tolerância ('Pronta até 18:00 · tolerância 30 min'), zero badges.",
+    "Amarelo #FFD400 como ACENTO de 2 elementos, não como superfície: inDrive usa lima em 2 círculos, Tesla reserva azul ao único CTA, Polestar usa laranja só na tab ativa. No Conecta o amarelo está em badge, ponto de progresso, nó atual, label do stepper, botão, barra do total, pill do horário e tab — perde o valor de sinal. Cortar para: CTA primário + nó/etapa atual. Todo o resto em branco/cinza.",
+    "Steppers com SIGNIFICADO: DoorDash usa 4 nós de 32px com ícones (recebida = caixa, execução = chave, pronta = check, entregue = casa) e trilha preenchida sólida; Bolt Food usa gutter de timestamps alinhado à direita e nó atual como anel vazado. Trocar as bolinhas vazias + labels uppercase do stepper atual por nós com ícone, e mover horários para a coluna esquerda na timeline.",
+    "Mapa escuro como camada de contexto: Tesla e inDrive usam mapa custom dessaturado (asfalto #2a2d33, só rota e veículo coloridos) atrás de um sheet #141414. A tela de Acompanhamento pode ter um mapa estático da oficina (Mapbox dark style) com pin amarelo e distância, dando lugar real ao 'onde está minha moto'.",
+    "Card do TÉCNICO como âncora humana: Uber (avatar sobreposto à foto do carro + placa em caixa), Waymo (badge 'JL' no teto + placa), inDrive (avatar + rating flutuante + ações circulares). O Conecta hoje não tem rosto na oficina — adicionar 'Seu técnico: Nome · oficina · desde 2019' com foto circular, e 'Falar com a oficina' vira dois círculos (chat, ligar) ao lado do nome, não um botão outline de 64px.",
+    "Orçamento como DOCUMENTO, não formulário: Tesla (Charging Session) e Posh usam pares label-cinza/valor-branco com hairlines de 1px a 10% de branco, sem cards preenchidos, e o total como o maior número da tela (40pt) dentro do próprio bloco. Remover a barra amarela duplicada do rodapé; o CTA 'Aprovar' fica sozinho abaixo, e a assinatura vira um passo seguinte (sheet), não um canvas permanente na tela.",
+    "ETA com tolerância e contagem viva: 'See you in 2 min · Car will wait 5 min' (Waymo), 'Arrives between 2:37–2:38' (DoorDash). Trocar 'Previsão: hoje até 18:00' por 'Pronta em ~3h 20min' com atualização em tempo real e janela ('entre 17:30 e 18:00').",
+    "Live Activity / notificação como extensão da marca: Blinkit põe a scooter amarela 3D e um ícone de rider que viaja na barra; DoorDash comprime o rail de 4 nós em uma linha de lock screen. Planejar desde já o Live Activity (iOS) / ongoing notification (Android) do serviço com o mesmo render da moto e o mesmo rail — é onde o usuário vai olhar 10× mais do que na tela.",
+    "Agendamento sem grid de pills: Resy usa eyebrow uppercase + linhas 'Date / Time' com wheel picker; pliability/Revolut usam calendário com escala tonal de 3 níveis (passado 20% branco, disponível 100%, selecionado = círculo branco). Reduzir a tela 'Agendar' a: próximos 7 dias como chips horizontais com dia/data, wheel ou lista vertical de horários com lotação ('14:00 · 2 vagas'), e um único CTA. A seleção é branco sólido, não amarelo.",
+    "Hierarquia de superfícies em 3 tons, sem cards por padrão: Tesla usa #0b0b0b (fundo) → #141414 (sheet) → #1c1c1e (card só quando precisa agrupar), com hairlines fazendo o resto. A home atual tem card dentro de card (Live Card com pill dentro, 4 cards de lista cada um com ícone em caixa). Aplicar: Live Card como único container elevado; 'Para você' como linhas com ícone + chevron (Tesla Service hub), sem caixa de ícone.",
+    "Eyebrows letter-spaced, não ALL-CAPS em tudo: 'SERVIÇO #10432 · AO VIVO' está correto como eyebrow (11pt, tracking 8%), mas os labels do stepper ('RECEBIDA', 'EM EXECUÇÃO'...) em uppercase competem com ele. CRED e Resy usam uppercase uma vez por bloco como cabeçalho de seção; o resto é sentence case em cinza."
+   ]
+  },
+  {
+   "references": [
+    {
+     "app": "Tesla",
+     "screen": "Home — 'Blackstar' carregando (61%)",
+     "mobbin_url": "https://mobbin.com/screens/c0a37ffb-23c3-44d7-a3e8-fd50735582e0",
+     "image_url": "https://mobbin.com/api/mcp/short/WjT7uGVL",
+     "why_premium": "O que está na tela: header 'Blackstar ˅' em bold branco ~28px, pill verde de bateria '61% ⚡' e subtítulo cinza '2h 15m remaining to charge limit'; render fotorrealista de um Model 3 preto em 3/4 traseiro pousado DIRETO no fundo #0d0d0d (sem card, sem borda), com o cabo de recarga brilhando em verde saindo da porta; linha de 4 glifos sem rótulo e sem container (cadeado, ventilador, raio em verde = ativo, limpador); UM único painel cinza-escuro (#1a1a1a) com 'Charge limit: 80% · Charging', a telemetria '4 kW · +0 kWh · 19/32A · 242V' em 13px cinza inline, slider verde, callout 'Charge Tip', stepper '19 A' e duas ações em texto 'Stop Charging | Unlock Charge Port' separadas por hairline; depois lista 'Controls >'. Premium por: (1) o veículo tem material — reflexo especular no capô, sombra própria — e a página é o estúdio; (2) verde só onde há energia viva (pill, cabo, glifo ativo, slider): acento = estado; (3) densidade vai para uma string de números, não para tiles; (4) um container na tela inteira; (5) três tamanhos tipográficos resolvem tudo.",
+     "patterns": [
+      "render fotorreal sem card",
+      "acento = estado vivo",
+      "telemetria inline com middle dots",
+      "icon row sem rótulo/sem container",
+      "um único painel elevado"
+     ]
+    },
+    {
+     "app": "Tesla",
+     "screen": "Controls — vista superior do veículo",
+     "mobbin_url": "https://mobbin.com/screens/230a86d8-9bf8-4815-b937-b5f541ba02fe",
+     "image_url": "https://mobbin.com/api/mcp/short/UTPqXOSC",
+     "why_premium": "Render top-down do carro preto ocupando ~70% da altura; os rótulos 'Open' ficam sobre o frunk e o porta-malas e o cadeado no centro do teto; cabo verde no canto inferior esquerdo; 4 glifos no rodapé (Flash/Honk/Start/Vent) com rótulos de 11px cinza. Premium por: o objeto É a superfície de controle — rótulos ancorados no produto, zero chrome; os gradientes da pintura dão profundidade sem card nem sombra artificial; ícones finos monocromáticos (#9a9a9a) sem círculos atrás.",
+     "patterns": [
+      "controles ancorados no render",
+      "top-down view",
+      "zero containers",
+      "glifos finos monocromáticos"
+     ]
+    },
+    {
+     "app": "Tesla",
+     "screen": "My Home — cena 3D da garagem com o carro",
+     "mobbin_url": "https://mobbin.com/screens/e9185aa7-9613-424c-b995-08f17e9e2ae3",
+     "image_url": "https://mobbin.com/api/mcp/short/ADwVWb9a",
+     "why_premium": "Render 3D isométrico de uma casa cinza-escura com garagem aberta e o carro dentro ligado ao wallbox, sobre céu em gradiente azul-noite→preto; uma linha de chamada fina (estilo blueprint) sobe do carro até a etiqueta 'Blackstar / 4.6 kW'; abaixo, 4 linhas de lista com ícone + chevron e hairlines. Premium por: dado ancorado no objeto no espaço via anotação técnica; paleta monocromática com um único gradiente; a cena substitui qualquer 'card de status'.",
+     "patterns": [
+      "cena renderizada como herói",
+      "callout line estilo blueprint",
+      "gradiente único de céu",
+      "lista com hairlines"
+     ]
+    },
+    {
+     "app": "Tesla",
+     "screen": "Service — solicitar serviço",
+     "mobbin_url": "https://mobbin.com/screens/863d9293-508b-4d6c-b102-33567304c660",
+     "image_url": "https://mobbin.com/api/mcp/short/sVrJR9Lx",
+     "why_premium": "Título 'Service' centralizado; o mesmo render do carro reaparece pequeno (lateral, cabo verde) como cabeçalho da seção; botão 'Request Service' em cinza #2a2a2a — sem acento, porque nada está ao vivo; lista só de texto: Ask a Question, History, Video Guides, Owner's Manual ↗, Battery Health, com chevrons e hairlines. Premium por: reuso do asset do veículo em outra escala cria continuidade de sistema; o CTA só recebe cor quando há urgência; lista sem cards. Diretamente aplicável às telas de oficina do Conecta.",
+     "patterns": [
+      "reuso do render em escala menor",
+      "CTA neutro sem urgência",
+      "lista texto + chevron",
+      "contexto de serviço"
+     ]
+    },
+    {
+     "app": "Rivian",
+     "screen": "Home — 61% com vista frontal do R1S",
+     "mobbin_url": "https://mobbin.com/screens/4676f770-ecae-4dc1-856a-4bd60dfa4614",
+     "image_url": "https://mobbin.com/api/mcp/short/0TveNnoR",
+     "why_premium": "Fundo off-white; avatar 'RJ' no canto; '61%' gigante (~64pt, peso regular) centralizado, sem rótulo; subtítulo 'R1S (Glacier White) ⫽ All-Purpose' em 13px; ilustração técnica frontal do R1S branco com contorno preto preciso e uma elipse de sombra dura; três botões circulares (cadeado preenchido preto, destravar outline, grade outline); tiles coloridos 'Climate' azul e 'Energy' verde despontando na borda inferior; tab bar com 3 glifos. Premium por: um único número é o herói; ilustração com linha e sombra gráfica deliberadas (não clipart); só 3 ações primárias, 1 preenchida; cor usada como material por domínio, não como tint de ícone.",
+     "patterns": [
+      "número herói sem rótulo",
+      "ilustração técnica com sombra dura",
+      "3 botões circulares / 1 preenchido",
+      "tiles espiando abaixo da dobra"
+     ]
+    },
+    {
+     "app": "Rivian",
+     "screen": "Home — carregando, crop na roda dianteira (213 mi)",
+     "mobbin_url": "https://mobbin.com/screens/fdd5e60c-a1d2-4525-94ce-8b4bffe986a8",
+     "image_url": "https://mobbin.com/api/mcp/short/dZhfs3Me",
+     "why_premium": "Faixa preta docada no topo com barra de carga em gradiente verde (67% → marcador de limite 70%) e dois stats 'Speed 14 mi/hr · Time left 48 min'; abaixo a página branca com '213 mi' gigante e o caminhão CORTADO na roda dianteira, cabo plugado e luz verde na porta de carga. Premium por: a mudança de estado muda o enquadramento do veículo (zoom no ponto onde a ação acontece) — cinema, não ícone; o 'ao vivo' vira uma faixa escura própria, separada da identidade do veículo.",
+     "patterns": [
+      "crop do veículo muda com o estado",
+      "faixa 'ao vivo' docada no topo",
+      "barra com marcador de meta",
+      "stats em par"
+     ]
+    },
+    {
+     "app": "Rivian",
+     "screen": "Home — tiles bento de status (Climate / Energy / Gear Guard / Location)",
+     "mobbin_url": "https://mobbin.com/screens/a299be57-dd7b-4bda-b598-d94fe14034ad",
+     "image_url": "https://mobbin.com/api/mcp/short/Fk8uWJ76",
+     "why_premium": "Grade 2×2: 'Climate' (gradiente azul→laranja, 'Cabin 75° · 78°', botão circular branco com ventilador), 'Energy' (verde, 'Daily 00:00–13:00 / 70% limit', botão raio), 'Gear Guard' (amarelo, mascote ilustrado, botão câmera), 'Location' (branco com recorte de mapa real). Abaixo, seção preta 'R1S (Glacier White) / 22,764 mi' com chip LTE/Wi-Fi. Premium por: cada tile = título + 1 linha de estado vivo + 1 ação circular; cores cheias por domínio em vez de ícones tintados; conteúdo 'espiando' (mapa, mascote) prova que há dado real; identidade do veículo vira bloco preto separado do status.",
+     "patterns": [
+      "tile = título + estado + 1 ação",
+      "cor cheia por domínio",
+      "conteúdo real dentro do tile",
+      "bloco de identidade separado"
+     ]
+    },
+    {
+     "app": "Polestar",
+     "screen": "Home — '33% / 65 mi' com o numeral '2' gigante",
+     "mobbin_url": "https://mobbin.com/screens/326365c7-df35-49a2-9fbf-fd6648ca1b2a",
+     "image_url": "https://mobbin.com/api/mcp/short/cJnGRbqg",
+     "why_premium": "Fundo #000; canto superior esquerdo '33%' / '65 mi' empilhados em branco médio, barra de bateria segmentada laranja+cinza de ~90px, 'Polestar 2 / Ready to use'; a metade direita do header é o numeral '2' em ~220pt cinza #2a2a2a como marca d'água; grade 2×2 de tiles QUADRADOS (raio 0, sem borda, fill #1c1c1c) com título + linha de estado em laranja ('Locked', '100% limit') + um glifo outline no canto inferior esquerdo; o tile 'Climate' inverte para laranja cheio quando ativo ('Initializing'); toast cinza; tab bar de glifos outline. Premium por: tipografia como gráfico-herói (o modelo vira marca d'água); disciplina de grid sem raio; só 3 cinzas na tela; acento binário (tile inteiro laranja = ativo, senão só a linha de estado); estado em 1–2 palavras.",
+     "patterns": [
+      "marca d'água tipográfica do modelo",
+      "tiles raio 0 sem borda",
+      "acento binário (tile inverte quando ativo)",
+      "estado em 1–2 palavras",
+      "3 cinzas só"
+     ]
+    },
+    {
+     "app": "Polestar",
+     "screen": "Charge — a barra de bateria é o layout",
+     "mobbin_url": "https://mobbin.com/screens/fbcf0b2e-ad96-43c4-ae45-6756da69bc33",
+     "image_url": "https://mobbin.com/api/mcp/short/NuFPiVDn",
+     "why_premium": "A metade superior da tela É a barra de bateria: faixa horizontal full-bleed dividida em laranja (33%), cinza médio e cinza claro, com '33% / 65 mi' em preto ~56pt sobrepondo a área laranja; abaixo 'Not plugged in / Ready to use', steppers '60% − +' e '48 A', toggle de agenda. Premium por: a visualização de dado é a própria estrutura da página, não um widget; numerais enormes sobrepostos à barra; zero bordas.",
+     "patterns": [
+      "dataviz como estrutura da página",
+      "numeral sobreposto à barra",
+      "full-bleed",
+      "zero bordas"
+     ]
+    },
+    {
+     "app": "Polestar",
+     "screen": "Exterior — vista superior em estúdio, Locked",
+     "mobbin_url": "https://mobbin.com/screens/10c957b4-6c3e-45e2-b5f6-865fdb5d7088",
+     "image_url": "https://mobbin.com/api/mcp/short/GSGZpztm",
+     "why_premium": "Render fotorrealista top-down do carro branco sobre chão cinza #3a3a3a com vinheta suave (luz de estúdio vinda de cima, sombra de contato); um botão circular branco de cadeado pousado sobre o capô; abaixo 'Locked' em branco ~28px e 'Doors closed' em cinza na linha seguinte; controle redondo com anel laranja à direita. Premium por: iluminação de estúdio real (gradiente no chão + sombra de contato) em vez de glow de canto; o controle mora sobre o objeto; o par título/subtítulo em dois pesos resolve todo o estado.",
+     "patterns": [
+      "luz de estúdio: vinheta no chão + sombra de contato",
+      "controle sobre o objeto",
+      "título/subtítulo em dois pesos"
+     ]
+    },
+    {
+     "app": "Polestar",
+     "screen": "Car status — 'All good. No issues to report.'",
+     "mobbin_url": "https://mobbin.com/screens/c0029cca-3635-4457-88b9-aebb38affec9",
+     "image_url": "https://mobbin.com/api/mcp/short/wKLWhSZZ",
+     "why_premium": "Fundo preto; 'All good. / No issues to report.' em duas linhas ~24pt; lista com hairlines: 'Service — 300 days or 8740 mi', 'Lights ✓', 'Fluids ✓', '12 V battery — Good'; botão branco quadrado 'Go to manual ↗'; bloco cinza 'Need to book a service? / Contact the owner'. Premium por: o status é uma frase, não um badge; checklist com valor à direita em vez de timeline; CTA branco (sem acento) porque não há urgência; raio 0 em tudo. Modelo direto para o 'Acompanhamento' do Conecta.",
+     "patterns": [
+      "status como frase",
+      "checklist label/valor com hairlines",
+      "CTA neutro",
+      "raio 0"
+     ]
+    },
+    {
+     "app": "My BMW",
+     "screen": "Home — 'ALL GOOD' como tipografia-herói atrás do carro",
+     "mobbin_url": "https://mobbin.com/screens/376fe4ca-1e62-4256-99ee-a8c35521aacb",
+     "image_url": "https://mobbin.com/api/mcp/short/dljX91sH",
+     "why_premium": "Fundo em gradiente de estúdio cinza-claro (mais claro no topo); 'ALL GOOD' em display condensado branco ~96pt posicionado ATRÁS do render — o BMW Série 3 preto, com reflexos e sombra de contato, sobrepõe as letras; no centro um cadeado, 'CHECK STATUS >' e 'Updated from vehicle 11/12/2024 2:30 pm' em cinza; linha de progresso de 1px com 'Fuel level' à esquerda e '99 % / 558 km' à direita (número grande, unidade pequena); card azul 'Set up Digital Key'. Premium por: a frase de estado vira tipografia-herói com o produto sobreposto (profundidade por sobreposição, não por sombra de card); stat de autonomia em hairline + numeral editorial; timestamp como sinal de confiança. Variante i5 eDrive40 carregando: https://mobbin.com/screens/85c4bcec-dc01-4922-ad41-5b6a7984af25 — mesma estrutura, cabo de recarga desenhado como um traço azul até o wallbox e 'State of charge 70 % / 340 km' + fileira de 5 glifos outline em um card branco.",
+     "patterns": [
+      "frase de estado como display type",
+      "produto sobrepondo a tipografia",
+      "stat em hairline de 1px + numeral editorial",
+      "timestamp de confiança",
+      "gradiente de estúdio"
+     ]
+    }
+   ],
+   "insights": [
+    "O render é 80% do problema. Na home atual a Super Soco CPx é um wireframe de linha branca com aros amarelos — lê como ícone, não como produto. Todas as referências usam ou render fotorreal com reflexo especular + sombra de contato (Tesla, Polestar, BMW) ou ilustração técnica com contorno preciso e sombra gráfica dura (Rivian). Conseguir um asset de estúdio da CPx (PNG recortado, 3/4 traseiro + lateral + top-down, @2x/@3x) antes de qualquer outro ajuste.",
+    "Veículo pousado na página, não dentro de card. Remover o container do Live Card: o preto da página é o estúdio. Luz: gradiente vertical sutil (#141414→#000) + elipse de sombra/spot sob a moto (Polestar Exterior). Eliminar o blob radial amarelo no canto — nenhuma referência usa glow de canto.",
+    "Um herói por tela. Rivian '61%', Polestar '33% / 65 mi', BMW '99 % / 558 km'. Para a moto na oficina o herói é a frase de estado ou a hora: 'EM EXECUÇÃO' em display 72–96pt atrás/acima da moto (padrão BMW 'ALL GOOD'), ou '18:00' gigante com 'previsão de entrega' em 13px cinza embaixo.",
+    "Acento = estado, nunca decoração. Na home atual o #FFD400 aparece em 10+ pontos (logo, ponto, badge, halo, destaque da moto, stepper, CTA, 4 ícones de lista, nav). Tesla usa verde só onde há energia viva; Polestar usa laranja só na linha de estado e no tile ativo. Meta: ≤3 toques de amarelo por tela — etapa ativa, CTA primário e no máximo um indicador 'ao vivo'.",
+    "Tipografia como gráfico: marca d'água do modelo ('CPx' em ~200pt, #1a1a1a sobre #000) atrás da moto, à la Polestar '2'. Custa zero assets e dá identidade imediata.",
+    "Telemetria em string inline, não em tiles: 'OS #10432 · Recebida 09:10 · Previsão 18:00 · MotoChefe SJC' em 13px cinza separado por middle dots (padrão Tesla '4 kW · +0 kWh · 19/32A · 242V').",
+    "Menos containers, mais hairlines. Home atual: 6 retângulos arredondados com o mesmo raio e o mesmo fill (card + 4 linhas + nav). Tesla tem 1 container; Polestar, 0 com raio. Transformar 'Para você' em linhas de lista com separador de 1px e chevron (Tesla Service); reservar container só para o item vivo (orçamento aguardando aprovação).",
+    "Sistema de raio com hierarquia: raio grande só na superfície-herói (se houver); tiles com raio 0–8 (Polestar) ou botões circulares (Rivian). O 28px uniforme atual achata tudo no mesmo nível e é o que dá cara de template.",
+    "Enquadramento muda com o estado (Rivian charging): 'em execução' = crop na roda/freio; 'pronta' = lateral inteira; 'entregue' = 3/4 frontal. Motion: crossfade + parallax leve entre crops ao mudar de etapa.",
+    "Timestamp de confiança sob o estado: 'Atualizado pela oficina há 12 min' (BMW 'Updated from vehicle…'). Substitui a pill 'Em execução' com borda amarela.",
+    "Ações: 3 botões circulares, 1 preenchido (Rivian) — 'Falar com a oficina' preenchido, 'Ver orçamento' e 'Como chegar' outline. O botão primário só ganha #FFD400 quando há urgência real; sem urgência, cinza #2a2a2a (Tesla Service) ou branco (Polestar).",
+    "Nav: a pill atual com 5 círculos dentro de uma pílula é duplamente contida. Referências usam glifos outline sem círculos (Polestar) ou 3 glifos numa barra simples (Rivian). Se a pill flutuante ficar, remover os círculos internos e reduzir para 4 itens.",
+    "Acompanhamento: trocar a timeline com linhas pontilhadas por checklist com hairlines e valor à direita (Polestar 'Car status'): 'Recebida — 09:10 ✓', 'Em execução — desde 10:30', 'Pronta — previsão 18:00', 'Entregue — —'. Status-frase no topo ('Sua moto está em execução.').",
+    "Se a home precisar de tiles (Rivian bento): cada um = título + 1 linha de estado vivo + 1 ação circular, cor cheia por domínio, conteúdo real espiando (mapa da oficina, foto do serviço). Nunca ícone tintado + texto.",
+    "Cobertura do Mobbin (iOS): Tesla, Rivian, Polestar, My BMW, Mercedes-Benz e Tesla Robotaxi existem. Lucid, Porsche, Hyundai/Ioniq, Zeekr, NIO, Xpeng, Cowboy, VanMoof, Cake, Zero, LiveWire, Ducati, Gogoro e NIU NÃO retornaram telas — as buscas por esses nomes caíram em apps de compartilhamento (Lime, Bird, Forest, Check, Uber) que são a antítese do premium (mapa + sheet branca + botões saturados). Para essas marcas a referência precisa vir de outra fonte (App Store screenshots / Behance)."
+   ]
+  },
+  {
+   "references": [
+    {
+     "app": "WHOOP",
+     "screen": "Recovery tab — anel de recovery 57%",
+     "mobbin_url": "https://mobbin.com/screens/7bea0326-7a57-4132-9667-0373012375f9",
+     "image_url": "https://mobbin.com/api/mcp/short/zLzPooxr",
+     "why_premium": "O que está na tela: fundo quase preto com um gradiente vertical sutil (levemente mais claro atrás do header). Um único anel grosso amarelo (57%) sobre uma pista cinza-carvão, o anel assentado dentro de um disco levemente mais claro que o fundo. Dentro do anel: 'RECOVERY' em caps com tracking largo, '57' gigante em peso condensado e o '%' menor, 'SHARE' em caps pequeno com ícone. Abaixo: 'Solid Recovery' bold, corpo cinza, um input arredondado 'Chat to learn about Recovery'. Header de seção 'RECOVERY STATISTICS' caps tracked à esquerda e 'VS. PREVIOUS 30 DAYS' cinza mais apagado à direita. Tab bar preta com ícones finos e rótulos minúsculos. Por que é premium: o amarelo é a ÚNICA fonte de luz e ele só aparece no dado (o anel). Há três registros tipográficos claramente distintos: micro-label caps tracked, numeral display enorme, corpo regular. A pista vazia do anel é um material (carvão), não um vazio. Paleta quase idêntica à do MotoChefe (preto + amarelo), então é a prova de que preto+amarelo fica luxuoso quando o amarelo é escasso.",
+     "patterns": [
+      "anel de progresso com pista em material escuro",
+      "micro-label caps com tracking +10%",
+      "numeral display condensado como herói",
+      "amarelo restrito ao dado vivo",
+      "label/valor alinhados em grid com cinza de dois níveis"
+     ]
+    },
+    {
+     "app": "Oura",
+     "screen": "Today — Readiness 80 'Feeling good?'",
+     "mobbin_url": "https://mobbin.com/screens/bfe532d9-62fe-4246-9775-9c8934195bcb",
+     "image_url": "https://mobbin.com/api/mcp/short/e4KQp4Vw",
+     "why_premium": "O que está na tela: fotografia full-bleed de uma montanha com cume iluminado pelo sol, com scrim escuro do meio para baixo. Header com hambúrguer, wordmark ŌURA, share e settings. Linha de pills circulares de métricas (7 Cycle day, 102 Heart rate, 15m Stress) com borda anelar translúcida fina. Um arco de gauge com traço fino branco (0 a 100) com um ícone pequeno no topo, '80' grande em peso LEVE, 'READINESS' caps tracked. Headline em SERIFA editorial 'Feeling good?' grande, corpo em sans centralizado, botão pill translúcido escuro 'Learn more'. Embaixo: nav pill de vidro fosco (Today / Vitals / My Health) com botão redondo '+' separado à direita; dá para ver '192 active calories' desfocado atrás do vidro. Por que é premium: a foto é a fonte de luz; serifa + sans é o par editorial que Inter sozinho nunca entrega; o numeral em peso leve transmite confiança (não grita); o gauge é um traço de 2px, não uma barra; o vidro do nav é provado porque o conteúdo rola por baixo dele; muito ar vertical entre os blocos.",
+     "patterns": [
+      "serifa editorial para a única frase humana da tela",
+      "gauge em arco de traço fino",
+      "numeral grande em peso leve",
+      "nav pill de vidro fosco com conteúdo visível atrás",
+      "chips circulares com borda anelar translúcida",
+      "foto com scrim como fonte de luz"
+     ]
+    },
+    {
+     "app": "Eight Sleep",
+     "screen": "Home — card Temperature 'Warming to +2'",
+     "mobbin_url": "https://mobbin.com/screens/fa64d65a-51ca-46f8-adf6-5c4bba3ffa8e",
+     "image_url": "https://mobbin.com/api/mcp/short/ezHadu7Y",
+     "why_premium": "O que está na tela: fundo preto puro. Card 'TEMPERATURE' (caps tracked + chevron) com três colunas Bedtime 0 / Night −2 / Now +2, cada numeral numa cor de temperatura (roxo, azul, rosa-vermelho) e sublinhado branco na aba ativa. 'WARMING TO' em caps tracked, '+2' gigante branco ladeado por dois discos translúcidos escuros '−' e '+', 'CURRENTLY AT +1' em caps. A metade inferior do card tem um brilho radial magenta/vermelho quente que nasce DENTRO do material do card e se dissolve nele. Linha inferior dividida 'All days | Today only'. Segundo card 'ALARMS' com '7:00 AM' grande, toggle, chips '+5' e 'Heavy' com borda fina. Tab bar de dois ícones. Por que é premium: a cor é um estado (esquentando = brilho quente; resfriando = azul), não decoração; o brilho vive dentro do card, nunca como borda ou blob solto; o numeral é o herói e é a coisa mais pesada da tela; o card é o único objeto iluminado. É exatamente o modelo para o Live Card: o fundo do card muda de temperatura conforme o status da OS.",
+     "patterns": [
+      "brilho radial interno ao card dirigido por estado",
+      "numeral herói com controles circulares translúcidos",
+      "caps tracked como label de contexto acima do numeral",
+      "chips com borda hairline e fill mínimo",
+      "segmented de aba com sublinhado fino"
+     ]
+    },
+    {
+     "app": "Opal",
+     "screen": "Home — gema 3D com Score 81",
+     "mobbin_url": "https://mobbin.com/screens/a485beb8-1774-428a-94b3-66be0b72539e",
+     "image_url": "https://mobbin.com/api/mcp/short/rLXha5jX",
+     "why_premium": "O que está na tela: uma gema opala iridescente renderizada em 3D sobre um pedestal, entre paredes de rocha escura texturizada e um céu estrelado. 'Score 81 ▲' com uma linha vertical fina conectando a uma fileira de três chips pill (53 Sleep, 90 Focus, 100 Rest) com contorno dourado hairline e texto dourado (não preenchidos). Card 'Sleep / Last Pickup' com título 'Trouble winding down?', e botão 'Meditate and Sleep' com varredura de luz em gradiente (mais claro no centro-esquerda). Pill '2 allowed'. Nav pill de vidro fosco (Home / My Apps / Timer) com o item ativo em um segmento mais claro. Por que é premium: um único objeto herói com iluminação real e reflexos; o dourado é usado como CONTORNO fino nos chips, não como fill; a textura da rocha dá profundidade sem gradiente genérico; o CTA tem luz direcional em vez de fill chapado. É o argumento mais forte contra a moto em line-art atual: o objeto precisa ter luz.",
+     "patterns": [
+      "objeto herói 3D com iluminação e reflexo",
+      "chips com contorno dourado hairline e texto na cor",
+      "CTA com varredura de luz em gradiente",
+      "textura ambiental (rocha, ruído) em vez de gradiente liso",
+      "nav pill de vidro com segmento ativo mais claro"
+     ]
+    },
+    {
+     "app": "Opal",
+     "screen": "Timer — display LCD 05:00 com scrubber de ticks",
+     "mobbin_url": "https://mobbin.com/screens/649f9e92-3d9e-421f-8346-610bcbecd27d",
+     "image_url": "https://mobbin.com/api/mcp/short/VqgzptBB",
+     "why_premium": "O que está na tela: fundo preto com fumaça/rocha escura no canto superior direito. Título 'Timer'. Um display LCD físico renderizado com bisel e tela verde-acinzentada mostrando '05:00' em sete segmentos. Chips '∞ / 15m / 30m / 1h' em pills escuras. Um scrubber horizontal com marcas de tick (régua) e o valor '5m' central, '30m' e '1h' nas laterais apagados. Botão 'Start' largo com gradiente verde escuro para preto (luz vindo da esquerda). Pill 'Block Apps: Yes'. Seção 'For You' com cards fotográficos. Nav pill de vidro embaixo. Por que é premium: o número principal é um objeto físico (display com bisel), não texto; o seletor de tempo é uma régua tátil com ticks, não uma grade de chips; o botão tem direção de luz. Transferível direto para a tela Agendar: horário como régua de ticks com snap, e a previsão de entrega em uma tipografia de display.",
+     "patterns": [
+      "scrubber de régua com ticks para escolher tempo",
+      "numeral em display físico (bisel, tela)",
+      "chips de atalho de duração",
+      "CTA com gradiente direcional escuro",
+      "textura de fumaça no topo da tela"
+     ]
+    },
+    {
+     "app": "Revolut",
+     "screen": "Customise card — Premium Space Grey",
+     "mobbin_url": "https://mobbin.com/screens/a95223a3-489e-4e37-8332-98c72c9146d2",
+     "image_url": "https://mobbin.com/api/mcp/short/ZoWvETXk",
+     "why_premium": "O que está na tela: um cartão cinza em render 3D, em pé, com textura escovada/cintilante, chip e logo Visa, sobre um chão preto. Atrás dele, no topo da tela, um brilho radial azul profundo que se dissolve em preto antes do meio da tela. Chip 'Customisable' translúcido no topo. Título 'Premium · Space Grey' centralizado, descrição em cinza, três swatches circulares de cor (a selecionada com anel), CTA pill branco 'Get card for free'. Por que é premium: um único objeto iluminado com atmosfera colorida atrás (a cor é luz, não fill); o chão preto ancora o objeto; o CTA é branco para que a cor de marca não compita; copy descritiva em cinza 60%. Modelo para a tela de login: moto renderizada com atmosfera amarela atrás, não um disco amarelo difuso no canto.",
+     "patterns": [
+      "objeto herói com brilho atmosférico colorido atrás",
+      "chão preto que ancora o objeto",
+      "CTA pill branco para preservar a cor de marca",
+      "swatch circular com anel de seleção",
+      "chip translúcido de contexto"
+     ]
+    },
+    {
+     "app": "Apple Fitness",
+     "screen": "Day detail — anel Move 46/250 CAL",
+     "mobbin_url": "https://mobbin.com/screens/527bed87-fe98-4e4d-b778-b635c9475df5",
+     "image_url": "https://mobbin.com/api/mcp/short/SzYOzR1M",
+     "why_premium": "O que está na tela: preto puro. Faixa de semana M–S com mini-anéis, o dia ativo com ponto. Anel Move grande com arco preenchido rosa-vermelho e a pista vazia no MESMO matiz em baixa opacidade (vermelho escuro, não cinza). 'Move' e '46/250CAL' em vermelho com numerais grandes e unidade em caps menor. Gráfico de barras finas vermelhas com linha base pontilhada. 'Steps 1,552' e 'Distance 0.69MI' em numerais grandes brancos. Nav pill flutuante de vidro (Summary / Workout / Sharing) com o ícone ativo em verde. Por que é premium: preto + uma única cor saturada; a pista do anel é a cor a ~20% em vez de cinza (a cor existe mesmo 'apagada'); unidade em caps menor colada ao numeral; tab bar em pill de vidro flutuante com borda hairline. Transferível para a barra de status da OS: o trecho não percorrido deveria ser amarelo a 15–20%, não cinza tracejado.",
+     "patterns": [
+      "pista de progresso no mesmo matiz em baixa opacidade",
+      "numeral grande + unidade em caps menor",
+      "faixa de dias com mini-glifos",
+      "barras finas com linha base pontilhada",
+      "nav pill de vidro flutuante"
+     ]
+    },
+    {
+     "app": "Solflare",
+     "screen": "Portfolio — card de saldo com textura de onda",
+     "mobbin_url": "https://mobbin.com/screens/7d145299-2331-4b34-9a00-ce46d6975ed9",
+     "image_url": "https://mobbin.com/api/mcp/short/c8qSIFDl",
+     "why_premium": "O que está na tela: fundo preto. Card de saldo em carvão com uma textura fina de ondas/ripple (padrão de pontos em ondulação) cobrindo a superfície; 'BALANCE' em caps tracked, '$32.83' grande, variação em cinza. Fileira de cinco squircles escuros (Receive / Buy / Swap / Stake / Send) com ícone e rótulo. Card promo com render de cartão preto. Linha 'Tokens $32.83 / View all'. Linha 'Solana $145.59 −0.84%' com logo. 'Staking — No accounts' com UM botão pill amarelo 'Start staking' (amarelo muito próximo do #FFD400). Tab bar com indicador amarelo fino no topo da aba ativa. Por que é premium: o card herói tem MATERIAL (textura gravada), não fill; o amarelo aparece em exatamente dois lugares (um CTA e o indicador de aba); micro-labels caps tracked; tiles squircle de ação. É o análogo de paleta mais próximo do MotoChefe: preto + amarelo, e o amarelo é escasso.",
+     "patterns": [
+      "textura de onda/ruído apenas no card herói",
+      "amarelo em um único CTA por tela",
+      "indicador de aba ativa em linha fina amarela",
+      "squircles de ação com ícone + rótulo",
+      "micro-label caps tracked acima do valor"
+     ]
+    },
+    {
+     "app": "Grok",
+     "screen": "SuperGrok paywall — card de vidro com borda de luz",
+     "mobbin_url": "https://mobbin.com/screens/85704820-d600-4d30-9a78-f1ad48aba7f6",
+     "image_url": "https://mobbin.com/api/mcp/short/al1d1vwu",
+     "why_premium": "O que está na tela: preto com textura de fumaça/nébula escura (cinza e vermelho apagado) no topo. 'SuperGrok' grande, subtítulo em cinza. Um card escuro translúcido com borda de 1px levemente mais clara que o fundo (edge light) contendo cinco linhas com ícone de linha fina + título + subtítulo cinza. Seletor de plano em dois cards (Monthly com chip 'FREE' vermelho e '$30' riscado; Yearly '$300/year' em card mais claro). CTA pill branco 'Upgrade to SuperGrok'. Links legais em cinza. Por que é premium: textura em vez de gradiente; a borda do card é uma linha de luz hairline (o 'brilho de borda' que o Premium System pede); ícones monocromáticos finos; CTA branco; hierarquia de três níveis dentro do card. Transferível para os cards de 'Para você' e o card de orçamento.",
+     "patterns": [
+      "borda hairline mais clara que o fundo (edge light)",
+      "textura de fumaça/ruído no topo",
+      "card translúcido sobre preto",
+      "ícones de linha fina monocromáticos",
+      "CTA branco com chip de destaque colorido mínimo"
+     ]
+    },
+    {
+     "app": "Zomato",
+     "screen": "Zomato Gold — horizonte dourado com CTA metálico",
+     "mobbin_url": "https://mobbin.com/screens/bba5ea2b-5e4c-4ea8-82e3-0327de4fbfc0",
+     "image_url": "https://mobbin.com/api/mcp/short/wFoFDC3P",
+     "why_premium": "O que está na tela: fundo preto. '★ GOLD PARTNERS ★' em caps tracked dourado com filetes finos. Tiles de restaurantes com foto. Linha de cupom em card escuro. Na metade inferior, um ARCO de horizonte: uma linha fina brilhante dourada com um ponto de flare e um glow suave que sobe do fundo, e sobre ele '₹1 for 3 months' e um CTA 'Join Gold' com gradiente dourado metálico (mais claro no centro). Por que é premium: a luz é uma linha de horizonte, não um blob; o CTA dourado tem gradiente metálico em vez de fill chapado; o dourado aparece como luz e tipografia tracked, não como superfícies grandes. Transferível: um horizonte amarelo fino sob a moto no login e no estado 'Pronta', e o botão amarelo com gradiente vertical + highlight interno de 1px.",
+     "patterns": [
+      "linha de horizonte com glow como fonte de luz",
+      "CTA com gradiente metálico (claro no centro)",
+      "caps tracked na cor de marca com filetes",
+      "flare pontual na linha de luz"
+     ]
+    },
+    {
+     "app": "Linear Mobile",
+     "screen": "My issues — lista densa com nav pill",
+     "mobbin_url": "https://mobbin.com/screens/2b4047d8-3247-40db-8e3e-9e0d6b982f91",
+     "image_url": "https://mobbin.com/api/mcp/short/gMXtfwek",
+     "why_premium": "O que está na tela: fundo quase preto. Título 'My issues' com dois botões circulares escuros à direita. Chips segmentados 'Assigned / Created / Subscribed' com o ativo em cinza escuro. Headers de seção 'In Progress' e 'Todo' em cinza pequeno com '+' à direita. Linhas SEM card: ícone de prioridade + círculo de status meio preenchido em amarelo + 'HBT-4: Design daily habit list UI'. Muito espaço vazio. Nav pill flutuante no rodapé com quatro ícones em um pill escuro com borda hairline, e um botão circular de busca separado à direita. Por que é premium: contenção — listas não precisam de um card por linha; o status é um glifo minúsculo com matiz; identificadores em estilo mono; o nav é um pill único com borda hairline e uma ação destacada. Transferível direto para Histórico e Meus agendamentos, que hoje empilham cards idênticos.",
+     "patterns": [
+      "lista sem cards, só espaçamento e headers de seção",
+      "glifo de status com matiz em vez de chip preenchido",
+      "nav pill com borda hairline + ação circular destacada",
+      "chips segmentados com ativo em cinza escuro",
+      "identificador curto em estilo mono"
+     ]
+    },
+    {
+     "app": "Revolut Business",
+     "screen": "Invoice detail — itens, subtotal, total e timeline",
+     "mobbin_url": "https://mobbin.com/screens/5d07fb33-27ec-40fc-9a81-8015ca29d087",
+     "image_url": "https://mobbin.com/api/mcp/short/FtTQXuo8",
+     "why_premium": "O que está na tela: fundo preto. Header 'S$1' com um glow radial roxo no canto superior esquerdo, atrás do botão de voltar, vindo de um avatar. Card 'Items' com linha 'Branding — S$1 / 1 × S$1', 'Subtotal — S$1', 'Total — S$1' como linhas simples (label cinza à esquerda, valor branco à direita). Seção 'Order info' com linha 'INV-8 · Today, 2:37 PM · Pending'. Card de configurações com linhas 'Automatic reminders — Disabled' com ícones x vermelho / check verde. Card 'Timeline' com 'Invoice sent · Moments ago' e chevron. Por que é premium: seções agrupadas em cards com título fora; o total é uma linha como as outras (não um numeral de 44px); quantidade e preço unitário como sublinha pequena; o glow ambiental está ancorado a um objeto (o avatar), não solto no canto. Transferível para a tela Orçamento: alinhar quantidades, usar numerais tabulares, conter o total.",
+     "patterns": [
+      "seções em cards com título fora do card",
+      "linha label-cinza / valor-branco com separador hairline",
+      "quantidade × preço como sublinha pequena",
+      "glow ambiental ancorado a um objeto",
+      "timeline como linha de card com timestamp em cinza"
+     ]
+    }
+   ],
+   "insights": [
+    "Uma fonte de luz por tela, e ela é o dado. Hoje a home tem amarelo em ~9 lugares (wordmark CONECTA, chip Em execução, dot do status, dois pontos da timeline, label EM EXECUÇÃO, CTA, 4 ícones, dois itens do nav). WHOOP, Solflare e Apple Fitness usam a cor em 1–2 elementos. Meta: no máximo um CTA amarelo + um indicador amarelo por tela; todo o resto monocromático.",
+    "Cor como luz dentro do material, não como fill nem como blob solto. O brilho amarelo difuso no canto superior direito da home e do login é um spotlight sem dono. Eight Sleep coloca o glow dentro do card e muda o matiz pelo estado; Revolut Business ancora o glow a um objeto. Live Card: fundo do card com brilho radial de baixa intensidade que muda por status (recebida = cinza frio, em execução = âmbar baixo, pronta = horizonte amarelo brilhante estilo Zomato Gold, entregue = neutro).",
+    "A moto em line-art é o maior déficit de premium. Opal (gema), Revolut (cartão) e WHOOP (pulseira) usam um objeto renderizado ou fotografado com iluminação real, chão preto e reflexo. Substituir por render 3D ou foto da Super Soco com scrim; se não houver asset, usar silhueta com rim light amarelo de 1px e reflexo no chão, nunca traço branco fino.",
+    "Material de superfície em três camadas: (1) fundo preto puro #000–#050505, não #0A0A0A; (2) cards em carvão com borda hairline de 1px MAIS CLARA que o fundo na aresta superior (edge light, como Grok), sem a borda cinza uniforme atual; (3) apenas o card herói recebe textura (ruído fino ou ondas como Solflare, contornos como Garmin). Listas (Histórico, Agendamentos) sem card por linha, só espaçamento e separador hairline, como Linear.",
+    "Tipografia em três registros com contraste real: micro-label em caps 11–12px com tracking +8–12% a 55–60% de branco; corpo Inter Regular a 85%; numeral display (ETA '18:00', total 'R$ 480,00', número da OS) em tamanho 3–4x o corpo. Ativar numerais tabulares (fontFeatureSettings 'tnum') em todo valor e horário. Hoje tudo é Inter Bold no mesmo peso e parece dashboard.",
+    "Uma única frase humana por tela em fonte editorial (serifa ou display), como a headline da Oura: 'Sua moto está em boas mãos.' no Live Card, 'Tudo certo para sábado.' em Agendamentos. É o ponto de diferenciação que Inter sozinha não entrega; usar com moderação (uma linha, nunca em labels).",
+    "Gauges e progresso como traço fino, não pill. Oura usa arco de 2px; Apple Fitness mostra a pista vazia no MESMO matiz a 15–20% de opacidade em vez de cinza tracejado. A barra Recebida → Entregue deveria ser um traço amarelo fino com o trecho restante em amarelo a 18%, e o ponto ativo com halo suave; ou virar um arco semicircular com o ETA dentro.",
+    "O numeral é o herói do Live Card. Eight Sleep ('+2') e WHOOP ('57') fazem o número ser o elemento mais pesado da tela. Previsão 'Hoje · 18:00' hoje é secundária; deveria ser o maior elemento do card, com 'PREVISÃO' em caps tracked acima e o nome da oficina em cinza abaixo.",
+    "CTA amarelo com luz, não chapado: gradiente vertical sutil (#FFE14D topo → #F2C800 base) + highlight interno de 1px no topo, como o dourado metálico do Zomato e a varredura do Opal. Secundários em pill branco (Revolut) ou translúcido escuro, nunca um segundo amarelo. 'Recusar' como texto cinza, não vermelho com borda.",
+    "Chips de status: contorno hairline na cor do status + fill da mesma cor a 8–10% + texto na cor (padrão Opal e Linear), nunca fill sólido. 'Em execução' vira contorno âmbar; 'Confirmado' contorno verde; 'Aguardando' contorno cinza.",
+    "Bottom nav: um único pill de vidro fosco (blur real) com borda hairline e 3–4 itens, item ativo como segmento mais claro dentro do pill (Oura, Opal, Linear), e conteúdo visivelmente rolando por baixo para provar o vidro. Os cinco círculos separados atuais leem como botões, não como navegação.",
+    "Densidade e respiro: os quatro cards 'Para você' idênticos deveriam virar duas coisas distintas: a pendência (orçamento aguardando) como card com edge light e chip, e as ações (Agendar, Agendamentos, Histórico) como lista sem card com ícones de linha fina monocromáticos. Ícones de biblioteca genérica em amarelo dentro de quadrados escuros são o sinal mais rápido de template.",
+    "Orçamento como extrato, não como painel: linhas label-cinza / valor-branco com separador hairline, quantidade e unitário em sublinha pequena, total como linha com peso um pouco maior, e a barra amarela de aprovação reduzida a um único CTA (Revolut Business). Numerais tabulares alinhados à direita.",
+    "Agendar com tato: seletor de horário como régua de ticks com snap (Opal Timer) e faixa de dias com mini-glifos (Apple Fitness), em vez de grade de chips. A data escolhida aparece como numeral display no topo.",
+    "Motion como regra de implementação (não observado estático, mas decorrente dos padrões): a cor do glow do Live Card e o preenchimento do arco devem animar na transição de status (400–600ms, ease-out); o anel/arco preenche ao entrar na tela; o vidro do nav precisa de blur real (expo-blur), porque opacidade escura sem blur não passa por vidro."
+   ]
+  }
+ ],
+ "critique": {
+  "verdict": "REPROVADO como \"premium\", APROVADO como base. O sistema de tokens e os conceitos (Live Card, pill nav, amarelo disciplinado, Inter pesada) estão certos — a execução é que está chapada. O que separa isto de Apple/Linear/Stripe não é o estilo escolhido, é a ausência de cinco coisas: (1) MATERIAL — tudo é #0A0A0A + retângulo #1A1A18 + hairline 9%; não existe luz, highlight de topo, gradiente nem sombra (elevation preta sobre fundo preto é invisível); (2) LUZ — o glow #FFD400 a 16% sobre preto vira ocre/marrom sujo e está longe do que deveria iluminar (a moto); (3) ESCALA TIPOGRÁFICA — displayXL 24px quando a prancha pede 34/900, títulos de tela centrados a 17px (nav bar iOS genérica), dinheiro e horas sem tabular nums, micro uppercase 10px usado para tudo; (4) COMPOSIÇÃO — cada tela tem 3 protagonistas ou nenhum: tudo centrado, cards idênticos com gap idêntico, a moto como clip-art no meio em vez de sangrar pela borda; (5) MOTION — só o pulse existe; press sem timing, listas secas, tab sem indicador deslizante, sem haptics. Além disso, os cinzas de texto são Tailwind frios (#9CA3AF) sobre pretos quentes (#1A1A18) — o choque sutil que faz o olho sentir \"template\". Nada disso exige trocar stack: expo-linear-gradient, react-native-svg e reanimated 4 já estão no projeto; adicionar expo-blur e expo-haptics. Ordem de ataque: P0 = material/fundo/glow + login + Live Card + tab bar + disciplina do amarelo em Agendamentos + limpar o FAB do dev-client das capturas. Feitos os P0, o app muda de categoria; os P1 fecham tela a tela; P2 é acabamento.",
+  "issues": [
+   {
+    "area": "Global · Material das superfícies (Card, LiveCard, ListRow, timelineCard, signature, Segmented track)",
+    "problem": "Card = #1A1A18 chapado sobre #0A0A0A com hairline 9%: diferença de luminância ~6%, sem fonte de luz, sem highlight de topo, sem gradiente, sem sombra (shadow/elevation preta sobre bg preto não aparece). Tudo lê como 'retângulo um pouco menos preto' — é exatamente o que faz parecer template de dark mode.",
+    "fix": "Criar um primitivo `Surface` e usar em TODO card: (1) corpo LinearGradient vertical ['#1E1E1B','#141412'] start{x:0,y:0} end{x:0,y:1}; (2) borda externa 1px rgba(255,255,255,0.06); (3) highlight zenital: View absoluta top:0 left:12 right:12 height:1 backgroundColor rgba(255,255,255,0.14) (o truque Apple/Linear); (4) sombra shadowColor '#000' shadowOpacity 0.55 shadowRadius 24 shadowOffset {0,12} elevation 12 — só funciona se o bg da tela não for #0A0A0A puro (ver item Background). Hero (LiveCard): gradiente ['#222220','#0E0E0D'] end{x:0.4,y:1}, highlight a 0.18. Slabs de ícone (surface2): '#262624' + highlight 0.10. Adicionar tokens: surfaceTop, surfaceBottom, highlight, shadowAmbient.",
+    "priority": "P0"
+   },
+   {
+    "area": "Global · Background da tela (colors.bg / contentStyle)",
+    "problem": "Fundo #0A0A0A plano em todas as telas. Sem atmosfera o app vira 'caixas sobre preto', as sombras desaparecem e o glow amarelo não tem onde se espalhar.",
+    "fix": "Componente `Screen` com LinearGradient vertical ['#111110','#0A0A0A','#060606'] locations [0,0.45,1]; por cima um Svg absoluto (pointerEvents none) com RadialGradient elíptico de luz ambiente no topo: cx 50% cy -10% rx 90% ry 45%, stops 0→'#FFE766'@0.07, 0.5→'#FFD400'@0.025, 1→0. Opcional (P2): grain PNG 64×64 tileado via ImageBackground resizeMode 'repeat' a opacity 0.035.",
+    "priority": "P0"
+   },
+   {
+    "area": "Global · Qualidade do glow amarelo (LiveCard.glow, login.glow, MotoPlaceholder.halo)",
+    "problem": "Radial de #FFD400 a 16% sobre preto = ocre/marrom (#2A2410): aparece como mancha suja no canto superior direito do Live Card (02, 07) e do login (01). É média, opaca e posicionada longe da moto — luz sem motivo. Luz premium é ampla e difusa OU pequena e quente, nunca esse meio-termo.",
+    "fix": "Duas camadas por glow: (a) AMBIENTE: círculo 520px com centro fora do card, stops 0→'#FFF2A8'@0.10, 0.45→'#FFD400'@0.04, 1→0 (o branco no centro elimina o tom mostarda); (b) NÚCLEO: elipse 220×90 sob as rodas (linha de chão), stops 0→'#FFE14D'@0.28, 1→0 — a luz vem do chão/da moto. Substituir o Rect-halo quadrado do MotoPlaceholder por essa elipse. Linha de chão: LinearGradient horizontal [transparent, rgba(255,212,0,0.55), transparent] height 1 (hoje é rgba 22% flat).",
+    "priority": "P0"
+   },
+   {
+    "area": "01 · Login",
+    "problem": "Kicker tracked 'PREMIUM URBAN MOBILITY' + wordmark + sub-kicker tracked, tudo centrado, clip-art centrada, 60% da tela vazia, botão no rodapé: a estrutura de qualquer splash de template. O texto DIZ 'premium' em vez de ser. O glow é um blob no canto desconectado da moto.",
+    "fix": "Rebuild cinematográfico: (1) fundo gradiente vertical ['#161510','#0A0A0A'@0.55,'#050505']; (2) moto a 1.6× a largura da tela (MotoPlaceholder size=width*1.6), ancorada bottom-right a ~38% da altura, cortada pela borda direita (overflow hidden) — protagonista, não ícone; (3) horizonte: elipse de luz 1.4×width × 120px sob as rodas '#FFE14D'@0.22→0 + luz fria top-left (branco @0.05, 400px) para volume — setup de duas luzes; (4) tipografia à ESQUERDA no terço inferior: 'MOTOCHEFE' 44/900/-2.0 branco + 'Conecta' 44/400/-1.2 em #FFD400 na linha seguinte (contraste de peso = lockup editorial) + frase de produto 15/500 textSecondary 'Sua moto e sua oficina, em tempo real.' — apagar 'PREMIUM URBAN MOBILITY'; (5) CTA 56px 'Entrar com MotoChefe Conecta' + link ghost 'Criar conta' + micro-linha de versão/privacidade; (6) entrada: FadeInUp.duration(420) no lockup, moto desenha via strokeDashoffset 900ms (Animated Path de react-native-svg + Reanimated), CTA FadeInUp.delay(300).",
+    "priority": "P0"
+   },
+   {
+    "area": "02 · Home — Live Card (composição e hierarquia)",
+    "problem": "Três protagonistas competindo (nome do modelo 24px, moto centrada pequena com mancha ocre, botão). Quatro labels micro 9px 'RECEBIDA / EM EXECUÇÃO / PRONTA / ENTREGUE' ilegíveis. 'Hoje · 18:00' — o dado mais útil — em tamanho de body. O card ocupa ~30% da tela e não tem um ponto de tensão.",
+    "fix": "(1) Moto vira fundo: size=cardWidth*1.25, position absolute right:-18% bottom:44, opacity 0.9, texto por cima (zIndex) — texto à esquerda + moto sangrando à direita cria a diagonal; (2) 'Super Soco CPx' em displayXL novo 32/900/-1.1; (3) ProgressSteps: manter o trilho, trocar os 4 labels por uma linha 'Etapa 2 de 4 · Em execução' 12/700 amarelo; nó atual com shadowColor '#FFD400' shadowOpacity 0.6 shadowRadius 8 + pulse ring (reusar o da LiveTag); (4) PREVISÃO vira o número: '18:00' 28/800/-0.9 tabular + 'hoje' 12/600 textSecondary ao lado; (5) botão 'Acompanhar' 44px, label 14/700, ícone ArrowUpRight 16, cápsula com sombra amarela (ver item Button).",
+    "priority": "P0"
+   },
+   {
+    "area": "Tab bar (app/(app)/(tabs)/_layout.tsx · PillTabBar)",
+    "problem": "5 círculos cinza #232321 dentro da cápsula = 5 botões, não navegação. Dois amarelos competindo (disco ativo + anel da moto). Sombra preta invisível sobre fundo preto. Cápsula opaca cobrindo conteúdo sem blur — parece colada, não flutuante. Cobre a última row da lista.",
+    "fix": "(1) Instalar expo-blur: corpo `<BlurView tint='dark' intensity={45}>` com backgroundColor rgba(18,18,17,0.72), borda 1px rgba(255,255,255,0.08) + highlight topo rgba(255,255,255,0.14); (2) inativos SEM círculo (transparent), ícone #B5B3A8 20px; ativo = UM disco amarelo 44px (Animated.View) que desliza entre posições com withSpring(x,{stiffness:320,damping:28}) — o 'indicador 180–240ms' da prancha; (3) botão central da moto como único elemento elevado: 54px, amarelo sólido, ícone preto, translateY -6, sombra amarela shadowColor '#FFD400' shadowOpacity 0.45 shadowRadius 16 offset{0,8} (Android: elipse radial amarela 90×40 @0.35 atrás); com tab comum ativa, esta vira ícone branco + dot 4px amarelo abaixo (nunca dois discos amarelos); (4) tap: Haptics.selectionAsync() + scale 0.94 withTiming 110ms; (5) paddingBottom do scroll = 96 + insets.bottom.",
+    "priority": "P0"
+   },
+   {
+    "area": "05 · Meus agendamentos — disciplina do amarelo",
+    "problem": "Quatro amarelos na mesma tela: segmented ativo (bloco 200×56px de amarelo puro — o elemento mais gritante e é só um filtro), label 'NOVO HORÁRIO PROPOSTO', borda do card, botão Aceitar. A regra 'amarelo = ação/vivo' foi quebrada pela própria UI. 'Recusar' em vermelho outline com a mesma largura do 'Aceitar' dá peso igual à ação destrutiva.",
+    "fix": "(1) Segmented sem amarelo: trilho rgba(255,255,255,0.05) + hairline; thumb '#2A2A27' com highlight topo rgba(255,255,255,0.12) + sombra preta @0.4 r8; texto ativo branco 13/600, inativo textSecondary; thumb anima com withSpring(stiffness 300, damping 30); (2) card de proposta: manter borda rgba(255,212,0,0.22) e trocar o fundo por gradiente ['#1F1D12','#141412'] (amarelo a 6% no topo = luz, não só borda); 'Aceitar' primary 48px flex 1; 'Recusar' vira texto-botão 13/600 textSecondary (sem outline, sem vermelho — vermelho só no diálogo de confirmação); prazo com Clock 12 em amber #FBBF24 (status 'Atenção' da prancha).",
+    "priority": "P0"
+   },
+   {
+    "area": "Capturas / apresentação",
+    "problem": "O botão flutuante do expo-dev-client (engrenagem cinza) aparece em TODAS as capturas e sobrepõe o sino na Home. Qualquer review começa vendo isso e lendo como parte do app.",
+    "fix": "Dev menu (shake) → desligar 'Show floating action button'; ou capturar de build release (eas build --profile preview). Nunca apresentar print com o FAB.",
+    "priority": "P0"
+   },
+   {
+    "area": "Tipografia (theme/typography.ts + ScreenHeader)",
+    "problem": "Escala tímida: displayXL 24, display 20, title 17 — a prancha define Display 34/900/-0.035em e H1 24/800. Título de tela centrado 17px + círculo de voltar = nav bar iOS genérica. R$ e HH:MM sem tabular nums (colunas dançam). Micro uppercase 10px tracking 1.4 usado para seção, progresso, tag e previsão — vira ruído. Cinzas Tailwind frios (#9CA3AF/#6B7280) sobre pretos quentes.",
+    "fix": "Nova escala: displayXL 32/900/-1.1 lh36; display 26/800/-0.8 lh30; title 20/800/-0.5 lh24; heading 17/700/-0.3; body 15/500 lh22; caption 13/500 lh18; numeral 28/800/-0.9 + fontVariant ['tabular-nums']; numeralSm 17/700 tabular; kicker 11/700 tracking 1.8 uppercase (só seções/tags); micro 10.5/600 tracking 0.6 sem uppercase (timestamps). Regra: uma família uppercase-tracked por tela. ScreenHeader editorial: linha 1 = ChevronLeft 24 sem círculo + trailing; linha 2 = kicker amarelo opcional ('ORÇAMENTO') + título display 26/800 à esquerda, marginBottom 20. Aquecer neutros: textSecondary '#A8A69C', textTertiary '#6F6E66', border rgba(255,244,214,0.09), tabIcon '#B5B3A8', onHeroMuted '#B3B1A6', text '#F7F6F2' (menos halation em OLED), success '#3ECF8E'.",
+    "priority": "P1"
+   },
+   {
+    "area": "Button.tsx (primary, small, secondary) + split CTA do Orçamento",
+    "problem": "Cápsula #FFD400 chapada, 48px, label 13.5px. A sub-cápsula 'Aprovar orçamento' em rgba(10,10,10,0.14) sobre amarelo vira verde-oliva (#D9B500) — parece desabilitada. Secondary é só hairline e some. Press = scale sem timing (snapa).",
+    "fix": "(1) Primary: LinearGradient ['#FFE033','#F2C800'] vertical + highlight topo rgba(255,255,255,0.38) 1px + sombra ambiente amarela shadowColor '#FFD400' shadowOpacity 0.32 shadowRadius 22 offset{0,10} (Android: elipse radial amarela @0.3 abaixo, pois elevation é preta); altura 56 full-width / 44 small; label 15/700/-0.2 (small 14/700); (2) press via Reanimated: scale withTiming(0.97,{duration:110}) + overlay rgba(0,0,0,0.08); (3) split CTA: sub-cápsula SÓLIDA #0A0A0A com texto #FFD400 14/700 + ArrowRight 16 (inversão estilo Apple Pay); esquerda 'TOTAL' 10/700 tracking 1.4 rgba(10,10,10,0.6) + 'R$ 480,00' 18/800 tabular; (4) secondary: bg rgba(255,255,255,0.04), borda rgba(255,255,255,0.10), highlight topo 0.08.",
+    "priority": "P1"
+   },
+   {
+    "area": "02 · Home — lista 'Para você' (ListRow)",
+    "problem": "Quatro cards separados e idênticos: 'Orçamento aguardando aprovação' (única decisão pendente, com dinheiro) pesa igual a 'Histórico'. A prancha usava rows dentro de UM container black-850 com hairlines — o app desviou e virou menu de settings. Wordmark textual no topo é genérico.",
+    "fix": "(1) Promover o orçamento a 'action card' acima da lista: Surface com borda rgba(255,212,0,0.22), barra esquerda 3px amarela (View absoluta left:0 top:14 bottom:14 width:3 r2), título 'Orçamento aguarda sua aprovação' 16/700, 'R$ 480,00' 22/800 tabular à direita, CTA pequeno 'Ver e assinar'; (2) as 3 outras num único Surface paddingVertical 4, rows 56px separadas por hairline rgba(255,255,255,0.06) inset left 62 (alinhada ao texto), ícones 18 amarelos em slab 36 r12 #262624; (3) 'PARA VOCÊ' kicker 11/700 tracking 1.6 com marginTop 28 (seção) vs gap 10 (itens); (4) entrada staggered entering={FadeInDown.delay(60*i).duration(280)}; (5) top bar: trocar 'MOTOCHEFE/CONECTA' por 'Olá, Rafael' 20/800 + 'Super Soco CPx · MotoChefe SJC' 13 textSecondary (como a prancha) — a marca vive no ícone e no login.",
+    "priority": "P1"
+   },
+   {
+    "area": "03 · Orçamento",
+    "problem": "Total aparece duas vezes (card de Peças e CTA) e está no card errado (soma serviço+peças dentro de 'Peças'). Qtd '1' flutuando cinza ao lado do preço sem '×' nem alinhamento. Pad de assinatura = caixa cinza com rabisco branco, sem linha-base nem affordance. 'Recusar' solto em cinza. Labels de seção 10px. CTA rola com o conteúdo.",
+    "fix": "(1) Um Surface 'Resumo' com sub-seções (kicker 'SERVIÇOS'/'PEÇAS' dentro do card, hairline inset): rows com qty como prefixo '1×' 12/600 textTertiary, nome 15/500 branco (não cinza), valor 15/600 tabular em coluna fixa width 96 alinhada à direita; (2) Total sai do card para barra inferior sticky (absolute bottom + BlurView + hairline topo): 'Total' kicker + 'R$ 480,00' numeral 28/800 tabular à esquerda, 'Aprovar' 52px à direita, 'Recusar' texto-botão 13/600 na barra; (3) assinatura vira passo (bottom sheet ao tocar Aprovar): pad 160px gradiente ['#1E1E1B','#141412'], linha-base Svg Line strokeDasharray '4 6' rgba(255,255,255,0.18) a 72% da altura com '×' 12px à esquerda, placeholder 'Assine aqui' 13/500 textTertiary que some no primeiro traço, traço em #FFD400 strokeWidth 2.5 linecap round (tinta da marca), 'Limpar' vira ícone RotateCcw 16; Haptics.notificationAsync(Success) ao concluir.",
+    "priority": "P1"
+   },
+   {
+    "area": "04 · Agendar",
+    "problem": "Calendário stock (chevrons nas pontas + mês centrado + grid 7×6) = DatePicker padrão. Sem marcador de hoje, sem indicação de dias com vaga, sem passado desabilitado. Slots = 8 pílulas cinza iguais. CTA logo abaixo e 40% da tela vazia. Nenhum herói, nenhuma confirmação do que foi escolhido.",
+    "fix": "(1) Cabeçalho: 'Maio' display 26/800 + '2025' 26/400 textTertiary, chevrons num par de rbtn 36px à direita; (2) trocar o grid por fita horizontal de dias (FlatList horizontal com snap): cards 56×76 r18 Surface — weekday 10.5/600 tracking 0.6, dia 20/700 tabular; disponível = dot 4px amarelo abaixo; hoje = ring rgba(255,255,255,0.22); selecionado = #FFD400 + texto #0A0A0A + sombra amarela @0.3; passado/indisponível opacity 0.35; (3) slots em grupos 'MANHÃ'/'TARDE' (kicker), rows 48px dentro de Surface, horário 17/700 tabular + 'Box 03 · 45 min' caption; selecionado = bg rgba(255,212,0,0.10) + borda esquerda 3px amarela + Check 16; indisponível opacity 0.35 + riscado; (4) barra inferior sticky (Blur) com resumo 'Sáb 14 mai · 14:00' 15/700 + 'MotoChefe SJC' caption + CTA 'Solicitar' 52px; (5) seleção: Haptics.selectionAsync() + layout={LinearTransition}. Se mantiver o grid: números 16/600, círculo 40px com sombra amarela, hoje com ring hairline, weekdays 11/600 tracking 0.8.",
+    "priority": "P1"
+   },
+   {
+    "area": "05 · Meus agendamentos — cards de agendamento",
+    "problem": "Três blocos iguais com 'Qui 23/05 às 09:00' como título em 15px; o serviço (o que importa) está em caption terciária. 'Aguardando' é um blob cinza sem borda, destoando do sistema tonal.",
+    "fix": "Layout de ticket: bloco de data à esquerda width 52 — '23' 26/800 tabular + 'MAI' 10/700 tracking 1.4 textTertiary + 'QUI' caption; hairline vertical rgba(255,255,255,0.08) entre bloco e texto; à direita: serviço 16/700 como título, 'MotoChefe SJC · 09:00' 13/500 textSecondary; StatusPill à direita. 'Aguardando' usa tonal amber rgba(251,191,36,0.10) / #FBBF24 / borda 0.25 + dot. Entrada staggered FadeInDown.",
+    "priority": "P1"
+   },
+   {
+    "area": "07 · Acompanhamento",
+    "problem": "Repete o Live Card da Home (mesmo modelo, mesma moto, mesmo badge) como cabeçalho — redundante; o status, que é o assunto da tela, está em 15px dentro da timeline. Captions de preenchimento ('Serviço em andamento.'). Sem mecânico, box, tempo decorrido ou fotos — a prancha tinha o card `.mech` (avatar + nome + box + ligar) e o app o descartou. Passos futuros só mudam a cor do texto.",
+    "fix": "(1) Herói = estado: kicker 'SERVIÇO #10432 · AO VIVO' com pulse, 'Em execução' displayXL 32/900 em #FFD400, 'desde 10:30 · 2h14 em andamento' 15/500 tabular com contador vivo (setInterval 30s); moto atrás a opacity 0.18, size cardWidth*1.2, bleed right; (2) card do mecânico (Surface): avatar 44 r16, 'Carlos Mendes' 15/700, 'Mecânico · Box 03' 13 textSecondary, pill tonal amarela 'Trabalhando agora', botão redondo 40 amarelo com Phone 16 — humaniza; (3) timeline: rail done anima no mount (height withTiming 600ms easeOut); nó atual com pulse ring 1.6s + sombra amarela; rows futuras inteiras a opacity 0.45; timestamps 12/600 tabular; captions placeholder → dados reais ou omitir; (4) 'Falar com a oficina' secondary com bg rgba(255,255,255,0.04) + 'Ver fotos (3)' ghost ao lado quando existir.",
+    "priority": "P1"
+   },
+   {
+    "area": "Motion system (global · Reanimated 4 já instalado)",
+    "problem": "Só existe o pulse da tag. Press é `pressed && {scale:.97}` sem timing (snapa), listas aparecem secas, tab não anima, transições de tela são o default. A prancha especifica: tap 120–160ms, cards 180–240ms, indicador 180–240ms ease-out. Sem haptics.",
+    "fix": "(1) hook usePressScale(): sharedValue, onPressIn withTiming(0.97,{duration:120}), onPressOut withTiming(1,{duration:160,easing:Easing.out(Easing.quad)}); aplicar em Button, ListRow, chips, dias; (2) entrada de listas entering={FadeInDown.delay(i*50).duration(260).easing(Easing.out(Easing.cubic))}; (3) Stack screenOptions animation 'slide_from_right' (iOS) / 'fade_from_bottom' (Android); (4) mudanças de layout com layout={LinearTransition.duration(220)}; (5) expo-haptics: selectionAsync em chips/tabs/dias, impactAsync(Medium) em Aprovar/Aceitar, notificationAsync(Success) após assinatura; (6) números que mudam (total, contador) com cross-fade 180ms.",
+    "priority": "P1"
+   },
+   {
+    "area": "06 · Histórico",
+    "problem": "Quatro cards idênticos; 'Serviço concluído' em verde repetido 4× (num histórico tudo está concluído — informação zero na linha mais saturada da tela). Data como título (o usuário procura o serviço, não a data). 'Detalhes do serviço' sempre expandido, sem vínculo com nenhum card. Sem herói/sumário.",
+    "fix": "(1) Topo: 2 stat tiles da prancha (Surface r18, kicker 'SERVIÇOS' + '4' 22/800; 'INVESTIDO 2025' + 'R$ 1.230' 22/800 tabular); (2) lista agrupada por mês com sticky header kicker '2025 · ABRIL' 11/700 tracking 1.6; rows num único Surface: serviço como título 15/600 ('Pneu traseiro + freios'), 'MotoChefe SJC · 12 abr' 13/500 textSecondary, valor 15/600 tabular à direita, CircleCheck 16 #3ECF8E discreto antes do título substitui o texto verde; (3) detalhe abre ao tocar: Animated.View com LinearTransition + FadeIn expandindo dentro da row (ou bottom sheet), um aberto por vez.",
+    "priority": "P2"
+   },
+   {
+    "area": "MotoPlaceholder (ilustração)",
+    "problem": "Mesma line-art, mesmo tamanho, mesma pose, centralizada, em 3 telas. Stroke uniforme 1.8 a 100% = clip-art. Nenhum movimento. No produto será render/foto, mas o protótipo precisa vender a ideia.",
+    "fix": "(1) Hierarquia de traço: chassi 2.2 #F2F1EC; aros externos 1.6 opacity 0.7; detalhes 1.2 opacity 0.45; transmissão amarela 2.4 (é o 'elétrico'); (2) reflexo: Svg espelhado (scaleY -1) sob a linha de chão com stroke em LinearGradient de react-native-svg opacity 0.10→0; (3) sempre ancorar na linha de chão com a elipse de luz sob as rodas; (4) idle só no Live Card: aros internos giram (rotate 0→360 em 9s linear loop, origin no centro da roda) e a dashed do farol respira opacity 0.3↔0.6 em 2.4s; (5) no card, cortar pela borda (overflow hidden) — a moto maior que o card é o que dá escala e cinema.",
+    "priority": "P2"
+   },
+   {
+    "area": "Spacing e ritmo (spacing.ts + uso nas telas)",
+    "problem": "16 em tudo: padding de tela, padding de card, gap entre seções; 12 entre itens. Sem diferença entre espaço de seção e de item o olho não agrupa nada. Radius 22/28 com padding 16 faz o texto encostar na curva.",
+    "fix": "Padding horizontal de tela 20; padding interno de card 18 (hero 20) — regra padding ≥ 0.75×radius; gap entre itens 10; entre seções 28–32; label de seção marginBottom 10. Adicionar tokens spacing.screen=20 e spacing.section=28.",
+    "priority": "P2"
+   },
+   {
+    "area": "ProgressSteps / Timeline (detalhes de execução)",
+    "problem": "Labels a 9px uppercase tracking 1.4 são ilegíveis; tracejado feito com 8 Views fixas + space-evenly (espaçamento varia com a largura); nó atual 13px sem brilho; rail done amarelo chapado.",
+    "fix": "Labels ≥ 10.5/600 sem uppercase OU reduzir a 1 label (ver Live Card); tracejado via Svg <Line strokeDasharray='4 6' stroke rgba(255,255,255,0.22) strokeWidth 2/>; nó atual 14px borda 3 amarela + shadowColor '#FFD400' opacity 0.6 radius 8 + pulse ring; rail done LinearGradient horizontal ['#FFD400','#FFB800'] height 2.",
+    "priority": "P2"
+   },
+   {
+    "area": "StatusPill / LiveBadge",
+    "problem": "Sistema tonal correto, mas 'pending' é blob cinza sem borda (destoa dos outros), o dot não tem brilho e 12px com padding 5 parece apertado.",
+    "fix": "pending → kind 'attention' rgba(251,191,36,0.10)/#FBBF24/borda 0.25 + dot; todos com paddingVertical 6, paddingHorizontal 11, texto 12/700 tracking 0.2; dot 6px com shadowColor = fg, shadowOpacity 0.8, shadowRadius 4 (brilho de LED).",
+    "priority": "P2"
+   },
+   {
+    "area": "Wordmark / lockup de marca",
+    "problem": "'MOTOCHEFE' Inter Black + 'CONECTA' 10px amarelo tracking 4: proporção 34:10 e o sub-kicker tracked é o clichê nº 1 de 'marca de luxo de template'. Nenhum asset de logo real é usado.",
+    "fix": "Lockup editorial por contraste de peso: 'MOTOCHEFE' 44/900/-2 + 'Conecta' 44/400/-1.2 amarelo na linha seguinte (mesma altura de caixa); ou SVG do logo oficial a 22–28px de altura. Na Home, remover o wordmark textual (ver item 'Para você').",
+    "priority": "P2"
+   }
+  ],
+  "keep": [
+   "Arquitetura de tokens (colors/typography/radius/spacing em TS, `satisfies Record<string, TextStyle>`) — estender, não substituir.",
+   "Escala Urban Black quente (#0A0A0A / #1A1A18 / #232321) como base — só precisa de gradiente, highlight e sombra por cima.",
+   "Regra de disciplina do #FFD400: ação principal, nav ativa e estado vivo; verde só sucesso; vermelho só erro — a regra está certa, falta fazê-la valer (Agendamentos).",
+   "Inter pesada com tracking negativo nos displays e tabular nums a adicionar — a voz tipográfica está correta, só está pequena.",
+   "Conceito do Live Card ('o que está acontecendo agora') + LiveTag com pulse 1.6s — é a alma do produto; manter e amplificar.",
+   "Pill nav flutuante com botão central da moto — conceito certo, execução a corrigir.",
+   "Split CTA 'Total | Aprovar orçamento' — manter o conceito, corrigir o contraste da sub-cápsula.",
+   "Card de proposta de novo horário com hairline amarela + Aceitar primary — estrutura correta.",
+   "Sistema de status tonal (fundo 10% / borda 25% / texto na cor / dot).",
+   "Timeline vertical done/current/upcoming com futuro tracejado — os ossos estão certos.",
+   "Escala de radius SM12 / MD18 / LG22 / Hero28 / Pill e pill em todo interativo.",
+   "Press 'mecânico' scale 0.97 — manter, só adicionar timing 120/160ms.",
+   "MotoPlaceholder SVG com transmissão em amarelo como asset-base até existir o render real.",
+   "Ícones Lucide a 18/20px stroke 1.5 — coerentes com a Inter.",
+   "Stack: expo-linear-gradient + react-native-svg + reanimated 4 já cobrem 90% das correções; só entram expo-blur e expo-haptics."
+  ]
+ },
+ "judges": [
+  {
+   "score_premium": 6.5,
+   "score_feasibility": 8,
+   "score_identity": 6.5,
+   "gaps": [
+    "FÍSICA DO AMARELO: #FFD400 com alpha sobre #050505 vira marrom-oliva (14% ≈ #28230B; 18% ≈ #2F2A0A). O próprio diagnóstico chama isso de 'ocre sujo' — e a direção mantém 4 famílias de glow amarelo alpha (groundGlow, panelGlow 10–18%, shadowColor do CTA, rail 'restante @0.18'). Regra ausente: amarelo só opaco (100%) e em área pequena, ou nenhum. Trilho restante em cinza s5, nunca amarelo apagado.",
+    "RENDER NÃO CASA COM O AMBIENTE: o PNG da Vmoto é foto de catálogo em ciclorama branco (key light alto, sem sombra de contato, reflexos de estúdio branco na carenagem). Pousado no preto, lê como recorte/sticker — foi exatamente o que aconteceu no teste h5-servicos.png. Tesla/Polestar usam render ILUMINADO para fundo escuro. A direção não tem passo de tone-matching: pré-processar em PIL (levels: preto do corpo ≈ bg+6%, −8% exposição, +10% contraste, vinheta 2%, sombra de contato BAKED no PNG) ou pedir à Vmoto Brasil o asset de estúdio escuro. Sem isso, nada do resto salva o palco.",
+    "RESOLUÇÃO DO ASSET: bbox útil tem 759px. Login pede width×1.5 (≈585pt → 1.170px @2x, 1.755px @3x). Em qualquer Android xxhdpi o herói do login será upscalado 2,3× e sai mole — foto borrada é o anti-premium mais visível que existe. Ou asset ≥1.600px (press kit) ou teto do palco em 1.0× width e aceitar @2x apenas.",
+    "BANDING: gradiente de tela #111111→#050505 em 45% da altura (12 níveis de luminância em ~400pt) banda em painéis OLED Android 8-bit; expo-linear-gradient não faz dithering. Mesmo problema no 'surface' #181818→#121212. Ou encurtar o range (#0B→#05), ou usar Skia com dither — aí o grain tem razão de existir (dither funcional), não estética.",
+    "CONTRASTE: text3 #6A6A6A sobre s1 #121212 ≈ 3.1:1 e é usado em micro 11px ('válido até', 'MAI', versão/privacidade) — reprova AA. text4 #454545 ≈ 1.9:1. Falta regra: ≤13px nunca abaixo de 4.5:1 (text3 mínimo #7A7A7A sobre s1).",
+    "DADO INVENTADO: herói '87%' de bateria e '62 km' de autonomia pressupõem telemetria da moto. Se o Conecta não recebe dados do veículo, o número mais bonito da home é mentira. Premium é honestidade: sem telemetria, o herói do modo withOwner é 'Próxima revisão em 1.240 km' ou 'Último serviço · 12 abr'. Definir a fonte de cada número antes de desenhá-lo.",
+    "ACESSIBILIDADE DE MOTION: nenhuma menção a reduce-motion (ReducedMotionConfig do Reanimated / AccessibilityInfo), nem maxFontSizeMultiplier nos heróis de 64pt (com Dynamic Type grande, '18:00' estoura o painel).",
+    "TRÊS PULSES NA MESMA TELA (dot 'ao vivo' + ring do nó ativo + pin do mapa) contradiz 'uma fonte de luz por tela'. Regra ausente: um elemento animado em loop por tela.",
+    "FOTOGRAFIA REAL SEM SPEC: o sinal premium de verdade no Acompanhamento é a foto real da oficina (pneu trocado, mecânico). A direção só cita 'thumbnails 40px' — sem tratamento (raio, borda, viewer full-screen com crossfade, placeholder de carregamento, proporção). Isso é o conteúdo que o cliente vai olhar; merece mais spec que o reflexo da moto.",
+    "ESCALA TIPOGRÁFICA COM 14 TOKENS para 7 telas. Apple/Porsche vivem com 6–7. hero/heroSm/displayXL/display/title/heading são seis registros de 'grande' em 64→17px; na prática a tela vai misturar 3 deles lado a lado e perder a hierarquia que a direção promete. Fundir heroSm em hero (ambos 48 ou 64), display em displayXL, numeral em title.",
+    "ANDROID BLUR: BlurView com dimezisBlurViewSdk31Plus sobre FlatList com expo-image é conhecido por jank em Android médio. Não há fallback definido — precisa: se fps < 50 em 2 telas, nav pill cai para rgba(14,14,14,0.92) sólido sem blur (Apple faz isso em Low Power Mode).",
+    "DECAIS DO RENDER: o PNG da CPx tem friso vermelho e logo 'CPx PRO' vermelho na carenagem + pisca amarelo na bengala. O vermelho compete com o amarelo da marca em área minúscula mas central. Dessaturar via Skia ColorMatrix ou editar no PIL antes de embarcar.",
+    "ESTADOS AUSENTES: loading/skeleton do LiveStage antes do primeiro fetch, offline ('última atualização há 40 min' em attention), erro de imagem (fallback sem a foto), lista vazia no Histórico. A direção desenhou o 'caso perfeito' de todas as telas menos o empty de Agendamentos."
+   ],
+   "must_add": [
+    "Pipeline de asset do veículo em PIL (script único, idempotente): trim bbox → levels/exposição para casar com #050505 → sombra de contato baked (elipse blur 14px, 0.55) → dessaturar decais vermelhos → exportar @2x e @3x. Sem isso a moto nunca 'pousa' — ela 'cola'.",
+    "Regra 'amarelo é opaco': a única forma alpha permitida é yellowA10/yellowA24 em StatusPill 'live' (área < 30px de altura). Apagar yellowGlow, groundGlow amarelo, panelGlow amarelo, shadowColor amarelo. Luz de estúdio é BRANCA (studioKey @0.06) — o amarelo entra como dado, 1px opaco (groundLine com pico opaco) ou nó de 8px.",
+    "Orçamento no modelo Posh de verdade: total aparece UMA vez, 40–48pt tabular, como última linha do bloco de itens (não herói separado + linha 'Total' de novo). A direção cita Posh e faz o contrário.",
+    "Hierarquia de material por tela: no máximo UMA Surface com gradiente+rim por tela (o item vivo: painel do LiveStage, proposta de horário, orçamento pendente). Todas as outras superfícies são fill chapado s1 com borda line2 — sem gradiente, sem rim. Rim em todo card é o tell do 'dark UI de 2024' (Grok/Dribbble); Apple e Linear não rim-lightam.",
+    "Regra de contagem de amarelo por tela INCLUINDO a nav: se o ícone ativo da tab é amarelo (assinatura da identidade), o LiveStage cai para 2 toques (dot + nó ativo). A direção lista 4 no LiveStage + 1 na nav = 5, contradizendo o próprio princípio 1.",
+    "Contraste mínimo: text3 → #7C7C7C (4.6:1 sobre s1); micro ≥ 11px nunca em text3 sobre s1; text4 só para estado desabilitado de elemento ≥ 15px.",
+    "Gradiente de tela mais curto (#0D0D0D→#050505) ou dither via Skia. Testar banding em um Android 8-bit real antes de aprovar tokens.",
+    "Fonte de verdade por dado no LiveStage: tabela 'campo → origem → fallback quando ausente'. Bateria/autonomia/odômetro só aparecem se existir leitura com timestamp; caso contrário o herói withOwner vira 'Próxima revisão em X km' ou a última OS.",
+    "ReducedMotionConfig + maxFontSizeMultiplier (1.2 em hero, 1.35 em corpo) + allowFontScaling respeitado. Um elemento em loop por tela (pulse): escolher o dot 'ao vivo'; nó ativo e pin ficam estáticos.",
+    "Spec de fotografia do serviço: thumbnails 56px raio 8, borda line2, 1 linha de até 4 com '+N'; viewer full-screen preto com crossfade 300, pinch-to-zoom, legenda 'Pneu traseiro · 11:42 · Carlos'; placeholder s3 com shimmer sutil ≤ 1 loop.",
+    "Fallback de performance da nav pill: flag que troca BlurView por fill sólido rgba(14,14,14,0.92) (Android < SDK 31 ou jank detectado). Medir com o FPS monitor em Moto G/Galaxy A.",
+    "Identidade MotoChefe no chrome: manter um monograma/wordmark pequeno (16–18px, branco, sem 'CONECTA' amarelo) no topo esquerdo da home OU na splash/login somente — mas nunca deixar a tela principal sem nenhuma marca enquanto o render mostra 'Super Soco' e 'CPx' em destaque. A moto é da Vmoto; o app é da MotoChefe.",
+    "Reduzir a escala tipográfica para 8 tokens: hero 56/500, display 34/800, title 20/700, heading 17/600, body 15/400, bodyMd 15/500, caption 13/400, kicker 11/600 caps. Numerais são peso/variante (tabular) aplicados a esses, não tokens novos.",
+    "Estados: skeleton do LiveStage (silhueta do painel em s1, sem shimmer colorido), banner offline em attention com 'última atualização há X', fallback de imagem (palco vazio só com studioKey + nome do modelo em title), empty do Histórico."
+   ],
+   "must_cut": [
+    "Watermark 'CPx' a 200pt atrás da moto. Polestar escreve '2' porque '2' é o produto DELES. 'CPx' é o modelo da Vmoto — o app passa a parecer um app da Super Soco. É o maior erro de identidade do documento, e sai de graça.",
+    "Watermark 'EM EXECUÇÃO' 96pt + crop da roda por cima + StatusWord 34pt dizendo 'Sua moto está em execução' + painel ETA: três protagonistas na mesma tela, a sina que o §1 diagnostica. Ficar com crop + StatusWord. O 'ALL GOOD' da BMW funciona porque o carro é visto de cima e não cobre o texto.",
+    "Reflexo espelhado da moto (opacity 0.12 + máscara). É Cover Flow 2008 / showroom de concessionária. Tesla, Polestar, Rivian, Porsche: nenhum reflete. Sombra de contato basta.",
+    "Parallax por giroscópio (±6px). Gimmick que drena bateria, incomoda quem tem sensibilidade a movimento e não existe em nenhuma das 14 referências citadas. Cortar inteiro, não reduzir.",
+    "Grain via Skia @0.04 em tela inteira. Em web (Arc/Vercel) disfarça banding de monitor; em OLED de celular lê como artefato de compressão. Só volta se for como DITHER funcional do gradiente, e aí a opacidade é definida pelo banding, não pelo gosto.",
+    "Botão primário com gradiente #FFE14D→#F2C800 + highlight 1px branco @0.38 + glow amarelo de 24px. Três efeitos em um botão = plástico/skeuomorfismo. Apple, Porsche, Linear: fill chapado. CTA = #FFD400 opaco, pill, texto yellowInk, press scale 0.97. Ponto final.",
+    "DarkMap SVG com malha de ruas inventada. Mapa falso é kitsch, e o usuário sabe onde fica a oficina dele. Substituir por ListRow 'MotoChefe SJC · 2,4 km · Como chegar' com chevron (abre Maps). Produção com react-native-maps só se houver rastreio de guincho/entrega — senão nunca.",
+    "Rim light em toda Surface/Card/Timeline/pad de assinatura + gradiente vertical em toda superfície. Material em tudo = material em nada. Reservar para o único item vivo da tela.",
+    "panelGlow dirigido por status em amarelo (10–18%) e groundGlow amarelo sob as rodas. Viram marrom sobre preto (ver gap 1). Luz é branca; status é palavra + nó.",
+    "Lockup de login 'MOTOCHEFE 900 + Conecta 300 amarelo': o par pesado+fino é tendência de 2016 e a fina amarela sobre preto em OLED halação. Melhor: mesmo peso (700), dois tons (branco/text2) — Polestar. O amarelo da tela fica só no CTA.",
+    "Stagger de entrada em TODAS as listas + LinearTransition em tudo + push 300 + crossfade 400 + countUp 600. Motion em toda aparição vira 'animação de template'. Stagger só no primeiro mount de uma tela pushada, máximo 6 itens; troca de tab sem stagger (Apple não anima tab switch).",
+    "Sombra preta da nav pill com radial extra no Android (0.55/24px). Sobre #050505 uma sombra preta é invisível por definição — é custo sem efeito. Hairline line2 + fill 0.72 já separa.",
+    "Quick actions 'Oficina' e 'Como chegar' como círculos na home quando a mesma ação já existe no painel (ghost 'Acompanhar') e nos atalhos abaixo. Três caminhos para a mesma tela é ruído. Um círculo (Agendar) ou nenhum.",
+    "Micro-labels 'micro' em 11px/500 para timestamps ao lado de numerais 64pt: a razão 1:5,8 é extrema demais; Rivian usa ~1:3,5. micro mínimo 12px ao lado de hero."
+   ]
+  },
+  {
+   "score_premium": 7.5,
+   "score_feasibility": 8,
+   "score_identity": 5,
+   "gaps": [
+    "LOCKUP INVERTIDO: o logo real (oficina/CONECTA.png) tem MOTOCHEFE como a palavra leve/tracked e CONECTA como a pesada (com o glifo de compartilhar no O). A D02 especifica MOTOCHEFE 900 + 'Conecta' InterDisplay Light 300 — exatamente ao contrário da marca — e ainda redesenha a marca em Inter em vez de usar o vetor.",
+    "AMARELO DA MARCA NÃO BATE: o único asset de logo no repo é #DBB42C (lum 178); o sistema inteiro está em #FFD400 (lum 206). Ninguém decidiu qual é o oficial. Se for #FFD400, o logo precisa ser re-exportado; se for #DBB42C, a D01 e a D02 estão no amarelo errado.",
+    "BRANCO VIRA A COR DE AÇÃO: CTA branco por default (§3.1), dia selecionado branco, horário selecionado com barra branca, segmented cinza, thumb da nav cinza. Somadas, essas escolhas fazem o branco ser a linguagem de 'ativo' e o amarelo vira decoração — é a assinatura Tesla/Polestar/Grok, e contradiz o próprio princípio 1 da D02 ('etapa/estado ativo' é um dos 3 toques de amarelo).",
+    "ESCADA DE CINZA NEUTRALIZADA: o diagnóstico (Tailwind frio #9CA3AF sobre preto quente) está certo, mas a correção proposta apaga o undertone quente do Urban Black (#1A1A18/#232321 → #121212/#181818/#9E9E9E). Resultado: paleta Tesla/Linear neutra. A direção certa era esquentar os cinzas, não esfriar os pretos.",
+    "NAV PERDE A ÚNICA ASSINATURA: a prancha D01 define literalmente 'item ativo em círculo Electric Volt'. A D02 troca por thumb cinza rgba(255,255,255,0.08) + ícone amarelo — é a nav do Linear Mobile (ref 11), não a do MotoChefe. O problema do estado atual são os 4 discos cinza inativos, não o círculo amarelo.",
+    "WATERMARK 'CPx' 200px = marca da Super Soco/Vmoto dentro do app MotoChefe. E é tecnicamente destrutivo: #111111 (lum 17) atrás de um render preto cujo corpo tem lum 16–54 sobre #050505 — a marca d'água corta a silhueta da moto em vez de ficar atrás dela.",
+    "RENDER DE MARKETING DA VMOTO: traz decal 'ELECTRIC' vermelho, logo CPx vermelho, friso vermelho do banco e a marca Vmoto. Terceira cor numa marca de duas cores. O cropRear (1.4×, right −30%) amplia exatamente a zona dos decais vermelhos.",
+    "HOME = TESLA BLACKSTAR + RIVIAN 1:1: render full-bleed no canvas + um painel único + 3 quick actions circulares + telemetria inline com middle dots. Tirando o hex, nada nessa composição diz MotoChefe. O risco 'Tesla genérico' que o CTO temia está concentrado nesta tela.",
+    "VERDADE DE PRODUTO: o modo withOwner faz de '87%' bateria / '62 km' / '4.812 km' o herói da home. O backend da oficina não tem telemetria (veículo é snapshot de texto); não existe integração com a API Vmoto/Super Soco. A D01 tinha isso como stat secundário; a D02 promove ficção a protagonista.",
+    "DARKMAP COM PIN PULSANDO E ROTA BRILHANTE para uma oficina parada: é o teatro do Bolt Food (courier em movimento). A moto não se move; o usuário quer endereço, distância e 'como chegar'.",
+    "VOZ DO DONO: 'Sua moto está em execução.' é jargão de OS (nome de status do backend), não fala de dono de scooter. 'ALL GOOD' traduzido vira frase de sistema. A única coisa que nenhuma referência de carro dá — a voz brasileira do dono — não foi tratada.",
+    "ATTENTION LARANJA (#FF9F1C, lum 170) ao lado de #FFD400 (lum 206) no mesmo card (proposta de horário: Aceitar amarelo + Clock/prazo laranja) lê como amarelo desafinado, não como semântica.",
+    "TRÊS CAMADAS DIZENDO A MESMA COISA no Acompanhamento: watermark 'EM EXECUÇÃO' 96px + render + frase displayXL 34 — cópia do BMW 'ALL GOOD' e exatamente o 'três protagonistas' que a D02 critica no §1.",
+    "REFLEXO E PARALLAX: reflexo a opacity 0.12 de uma moto preta sobre #050505 é invisível; parallax por giroscópio é gimmick, não existe no preview web e adiciona uma camada animada sem ganhar identidade.",
+    "SANGRIA DO LOGIN: VehicleStage 1.5× ancorado right −22% corta a frente da moto (farol + o refletor amarelo do garfo, a única coincidência preto+amarelo do produto) e mantém a traseira com decais vermelhos.",
+    "REFERÊNCIAS: 14 refs, 9 são apps de OEM automotivo com telemetria real. Zero referências do contexto do público (iFood/Mercado Livre/99/Uber Moto — o modelo mental brasileiro de 'acompanhar um pedido') e zero referências de duas rodas (Harley, Ducati, Zero). A D02 importa composição de app de carro, não só craft.",
+    "ESTIMATIVA: 'P0 em 1 sessão' com 9 itens (Surface, VehicleStage, LiveStage, nav com blur Android via BlurTargetView cross-tree, login, tokens, fontes) é otimista; são 2–3 sessões com validação em aparelho físico (emulador banido nesta máquina)."
+   ],
+   "must_add": [
+    "Logo vetorial (SVG do CONECTA.png em branco sobre preto) no login com a hierarquia real: MOTOCHEFE leve/tracked em cima, CONECTA pesada embaixo. Nunca redesenhar em Inter Light. Decidir e documentar o amarelo oficial (#FFD400 vs #DBB42C do logo) antes de qualquer P0.",
+    "Dispositivo de marca recorrente: a 'linha de chão' amarela (LinearGradient horizontal transparent→yellowA40→transparent, 1px) como A luz MotoChefe — presente no login, home, acompanhamento, empty states e Live Activity. É o único elemento que pode ler MotoChefe em todas as telas sem ser um botão.",
+    "Ecoar o arco pontilhado do logo no ProgressSteps: etapas futuras como segmentos pontilhados #FFD400@0.18 (não trilho contínuo apagado). Liga progresso e marca sem kitsch e é custo zero.",
+    "CTA primário = sempre amarelo, exatamente um por tela. `neutral` branco só como secundário e nunca o maior botão da tela. Seleção (dia, horário, tab ativa) = amarelo em área pequena (cabe na regra dos 3 toques), não branco.",
+    "Nav: manter o item ativo como círculo amarelo preenchido (assinatura D01), remover os 4 discos cinza inativos, thumb amarelo com withSpring entre posições. Amarelo na tela continua ≤3 (círculo da nav conta como 1).",
+    "Esquentar a escada em vez de neutralizar: pretos e cinzas com 1–2% de deslocamento para o matiz do amarelo (ex.: bg0 #060605, s1 #131311, s2 #1A1A17, s3 #212120, text2 #A09E95, text3 #6C6A62). Mata o Tailwind frio e preserva o Urban Black.",
+    "Asset: pedir press kit à Vmoto Brasil ou fotografar a CPx da loja. No proto, pré-processar o PNG: trim do bbox, dessaturar decais vermelhos para ~20% de croma, mascarar a marca Vmoto, e subir o studioKey para 0.10–0.12 (0.07 é marginal: corpo lum 16–54 sobre key lum ~23). Validar em aparelho físico a 100% e a 40% de brilho.",
+    "Modo withOwner ancorado em dado real: herói = 'Próxima revisão em 770 km' (km declarado) ou 'Última revisão há 42 dias' + garantia; bateria/autonomia só quando existir integração de telemetria (abrir item de integração Vmoto, não fingir no design).",
+    "Camada de voz do dono mapeando status do backend → frase: recebida → 'Chegou na oficina', em execução → 'Carlos está trabalhando nela', pronta → 'Pronta para retirar', entregue → 'De volta com você'. O nome técnico do status fica como kicker na timeline.",
+    "Substituir DarkMap por row estática 'Como chegar': endereço + distância + Button circle Navigation; sem pulse, sem rota. Se quiser imagem, tile estático dark via expo-image (sem react-native-maps no proto).",
+    "Attention com matiz claramente distante do amarelo (coral #FF6A3D) ou tratamento tipográfico (branco + kicker 'RESPONDA ATÉ'); amber/laranja proibido ao lado de #FFD400.",
+    "Prancha de referências: acrescentar 2 do contexto brasileiro (acompanhamento de pedido iFood, envio Mercado Livre) para o modelo mental de tracking, e 1 de duas rodas (Harley-Davidson ou Zero Motorcycles) para enquadramento do veículo; cortar a prancha para as 5–6 refs que ensinam craft (Grok/Linear material, WHOOP tipografia preto+amarelo, Bolt timeline, Posh total).",
+    "Viabilidade (verificado em node_modules): instalar `expo-haptics ~57.0.1`; pinar `react-native-worklets@0.10.1` (instalado 0.10.4, Expo Go SDK 57 embute 0.10.1); `@react-native-masked-view/masked-view 0.3.2` já está presente (não 'instalar'); BlurTargetView exige ref compartilhada entre a raiz de cada tela e o tab bar (criar um contexto); limitar feGaussianBlur do react-native-svg a 1 instância por tela (software no Android).",
+    "Protocolo de validação: toda entrega P0 com captura em Android físico (emulador banido) em dois níveis de brilho, por causa do preto-sobre-preto; FAB do dev-client desligado."
+   ],
+   "must_cut": [
+    "Watermark 'CPx' 200/900 e watermark 'EM EXECUÇÃO' 96px atrás do render (cópia Polestar/BMW, marca da Super Soco no app MotoChefe, e invisível/destrutivo atrás de moto preta).",
+    "Reflexo via MaskedView (invisível preto-sobre-preto a 0.12) e parallax por giroscópio (gimmick, inexistente no web, camada animada sem retorno).",
+    "`neutral` branco como CTA default (assinatura Tesla/Polestar/Grok). Fica só como botão secundário.",
+    "Thumb cinza estilo Linear na nav pill — mantém o círculo amarelo ativo da D01.",
+    "DarkMap SVG com pin pulsando e rota com glow (teatro de courier para uma oficina parada).",
+    "Crops por etapa (cropRear/cropFront) com crossfade sobre render de marketing: amplia decais vermelhos e logo Vmoto, e crossfade entre enquadramentos da mesma foto é teatro. Uma vista lateral consistente + luz de estado. Crops só com fotografia própria.",
+    "Skia grain @0.04 (P2): em OLED preto lê como ruído de compressão; nenhuma referência premium citada usa grain.",
+    "Contador 'atualizado pela oficina há 12 min' a cada 30s — só com updatedAt real de evento; sem isso é dispositivo de falsa confiança.",
+    "Estado em três camadas no Acompanhamento (watermark + render + frase) → uma frase + render.",
+    "InterDisplay Light 300 para 'Conecta' no lockup (inverte a marca).",
+    "Segmented com seleção branca e fita de dias com seleção branca (Resy) — seleção é estado ativo, portanto amarelo pela própria regra da D02.",
+    "Prancha de 14 referências com 9 OEMs de carro — importar craft, não composição de app automotivo."
+   ]
+  },
+  {
+   "score_premium": 7.5,
+   "score_feasibility": 7,
+   "score_identity": 7.5,
+   "gaps": [
+    "Banding em OLED: a direção não tem estratégia de dithering. `screen` (#111111→#050505 em ~850dp) são 12 níveis de 8-bit = faixas de ~70dp; `studioKey` branco@0.07 sobre #050505 pica em #171717 = 18 níveis em ~250dp = anéis concêntricos de ~14dp; `Surface` #181818→#121212 em 200dp = 6 níveis = degraus de 33dp. Nem expo-linear-gradient (Android Shader / iOS CAGradientLayer) nem react-native-svg RadialGradient fazem dither. No mock HTML em monitor IPS isso some; em Galaxy/Pixel OLED a 30% de brilho vira 'sujeira' — pior que o #1A1A18 chapado atual.",
+    "Resolução do asset: o único PNG é 800px. `VehicleStage size=width*1.5` no login = ~618dp = 1236px@2x / 1620px@2.6x (Pixel) → upscale de 1.5–2× em bordas de cromado, raios e grafismo 'CPx' = moto borrada. `cropRear size 1.4×` tem o mesmo problema. A direção admite 'não existe >800w' e mesmo assim especifica 1.5×.",
+    "Preto sobre preto em OLED: a carenagem do render é ~#1C1C1C–#2A2A2A; `studioKey` a 0.07 atrás dela (#171717) não separa a silhueta. Em brilho baixo o rabo, o banco e o paralama traseiro somem. O mock não simula gamma de OLED. Nenhuma passagem de rim-light/contorno foi prevista.",
+    "Topologia do BlurView no Android com expo-router Tabs: o `BlurView` do PillTabBar é sibling do container de cenas; o Dimezis exige UM `BlurTargetView` envolvendo todo o conteúdo (não se pode registrar 4 targets sem `blurTargetId` único — `DuplicateBlurTargetIdException` em `expo-blur/android/.../BlurModuleExceptions.kt`) e o BlurView fora dele. A direção só diz '`BlurTargetView` no scroll raiz' — com 4 telas de tab isso não fecha sem trocar o `blurTarget` ref a cada troca de aba ou envolver o scene container do navigator.",
+    "Blur imperceptível: conteúdo #050505 atrás de fill `rgba(14,14,14,0.72)` não mostra blur nenhum — só quando o CTA amarelo ou texto branco passa por baixo. No Android paga-se RenderNode a cada frame de scroll por um efeito invisível.",
+    "`feGaussianBlur` do react-native-svg no Android é RenderScript (deprecado desde API 31) criando contexto e bitmap a cada draw (`FeGaussianBlurView.blur()` + `FilterView.applyFilter`). Qualquer Svg com filtro que compartilhe árvore com o ring pulse ou receba prop animada re-blurra a 60fps. A direção não isola SVG estático de SVG animado.",
+    "Erro de spec: 'mesmo PNG, só enquadramento' + 'crossfade 400' — `expo-image` só dispara `transition` quando `source` muda; mudar `contentPosition`/`size` não cruza nada. E `contentPosition` não recorta com `contentFit 'contain'` (o tipo em `Image.types.d.ts` posiciona dentro do container, nunca para fora).",
+    "Erro de spec: `push 300ms bezier(0.32,0.72,0,1)` no Stack — expo-router usa native-stack (UIKit/Fragment transitions); só aceita `animation: 'ios_from_right' | 'slide_from_right' | 'fade'…` e `animationDuration` (Android). Bezier custom exigiria JS stack.",
+    "Android não tem glow por sombra: `shadowColor` colorido vira elevation (sombra projetada para baixo, invisível em #050505). Dot de StatusPill 'glow de LED', nó ativo 'shadowColor #FFD400 radius 8' e nav pill 'radial preto @0.5' não existem no Android. A direção só tratou o CTA.",
+    "MaskedView (Android = `PorterDuff DST_IN` sobre bitmap em `RNCMaskedView.java`) redesenha o bitmap dos filhos a cada draw; combinado com parallax por giroscópio (transform a cada frame) = raster por frame do reflexo. Além disso o pacote não é dependência direta (vem do expo-router) — `require` implícito quebra no primeiro `expo install --fix`.",
+    "Live Activity / ongoing notification (P2 #19) exige ActivityKit/módulo nativo → dev build, não Expo Go. Está no plano como se fosse viável no Go.",
+    "`react-native-maps` com `customMapStyle` dark no iOS exige provider Google → não disponível no Expo Go iOS. O caminho 'produção Maps' descrito funciona só no Android dentro do Go.",
+    "Contraste: `text3 #6A6A6A` sobre `#050505` ≈ 3.2:1 (falha AA para `micro 11` e `caption 13`); `text4 #454545` ≈ 1.9:1. A direção usa text3 em timestamps, versão, chevron e dias passados. Apple/Linear não descem de ~4.5:1 em texto secundário.",
+    "Sem política de `useReducedMotion` (pulse 1.6s contínuo, parallax, stagger em toda lista) nem de `maxFontSizeMultiplier` — `hero 64` com Dynamic Type a 1.5× estoura o painel.",
+    "Medição de performance em dev-mode: Expo Go por default roda bundle dev (sem minify, com dev checks) — o que se julga de motion/jank hoje não representa produção. Nenhum protocolo de captura (`--no-dev --minify`, brilho, dispositivo) foi definido.",
+    "A engrenagem no canto superior direito das capturas é o FAB do próprio Expo Go; nenhum código do app remove. Precisa ser desligado no menu do Expo Go ou capturar em dev build.",
+    "Tipografia em RN: `letterSpacing` é em pt, não em; `−0.035em` em 64 = −2.24. `includeFontPadding: false` é obrigatório no Android para o hero 64/48 alinhar baseline com a unidade `micro` (`alignItems:'baseline'` não compensa o padding extra do Android). A direção omite ambos."
+   ],
+   "must_add": [
+    "Pipeline de 'stage plate' baked (script PIL em `conecta-proto/scripts/build-vehicle-plates.py`): para cada cor, trim do bbox + key light radial com dither (ruído ±1 nível) + sombra de contato blurada + reflexo com máscara gradiente + passe de rim-light (dilatar alpha 1px, branco @0.22) → exportar `cpx-black-stage@2x.png` / `@3x.png`. Consumir com um único `expo-image`. Elimina `studioKey` SVG, `groundShadow` com `feGaussianBlur`, MaskedView e o banding de uma vez; idêntico em iOS e Android.",
+    "Fundo chapado: `bg0` único (#060606) em vez do `LinearGradient screen`; `Surface` = fill chapado `#141414` + borda `line2` + rim 1px topo. O que lê como material é o rim/edge light (Grok, Linear), não o degradê de 6 níveis. Gradiente só no CTA amarelo (alta luminância, sem banding).",
+    "Regra de escala do render enquanto só existe 800px: largura do palco ≤ 400dp (1.0× do conteúdo) em qualquer tela; 'cinematográfico' no login vem de enquadramento (crop a 1:1 px no @2x) e não de upscale. Abrir pedido formal de press kit ≥ 2000px à Vmoto Brasil como pré-requisito da P1.",
+    "Política de blur por plataforma: iOS = `BlurView tint 'dark' intensity 45`; Android = `blurMethod 'none'` + fill `rgba(12,12,12,0.9)` (o conteúdo passando por baixo já dá o sinal). Se insistir em blur Android: UM `BlurTargetView` envolvendo o scene container em `app/(app)/(tabs)/_layout.tsx` com o `PillTabBar` como sibling fora dele, `overflow:'hidden'` no wrapper para o raio, e teste em API 31+.",
+    "Crops por etapa via transform animado em UMA instância (`translateX`/`scale` com `withTiming(400, Easing.out(cubic))` = movimento de câmera), nunca cross-dissolve; se quiser troca de imagem, duas `Image` empilhadas com opacidade em reanimated.",
+    "Glow cross-platform sem shadow API: dots e nós com 2 camadas (anel externo `#FFD400@0.25` 2× o diâmetro + núcleo); halo do CTA = elipse SVG RadialGradient nos DOIS sistemas (consistência > sombra iOS); nav pill separa do fundo por borda + rim, não por sombra.",
+    "Isolar SVG: nenhum `<Filter>` em árvore que re-renderiza; ring pulse e dots animados em Views/reanimated, nunca dentro do mesmo `<Svg>` de um gradiente. Orçamento por tela: ≤ 6 `LinearGradient` nativos visíveis, 0 filtros SVG em runtime, 0 MaskedView.",
+    "Correções de motion: `Stack screenOptions={{ animation: 'ios_from_right', animationDuration: 300 }}`; `useReducedMotion()` desliga pulse, parallax e stagger; `entering` só em listas mapeadas (≤ 20 itens), nunca em `FlatList` reciclada; `maxFontSizeMultiplier: 1.2` em hero/heroSm/displayXL.",
+    "Tokens de tipografia completos: `letterSpacing` convertido para pt por tamanho (hero −2.24, heroSm −1.44, displayXL −1.02), `fontVariant: ['tabular-nums']` dentro dos tokens `hero/heroSm/numeral/numeralSm`, `includeFontPadding: false` em todos os display, `fontFamily` = chave do `useFonts` sem `fontWeight` (senão Android faz fake-bold). Carregar InterDisplay Light/Medium/Bold/ExtraBold/Black (5 faces, Regular dispensável).",
+    "Piso de contraste: `text3` ≥ #7A7A7A (4.5:1 em #050505), `text4` só para decoração (linhas/dots), timestamps e unidades em `text2`.",
+    "Protocolo de captura e medição: `npx expo start --no-dev --minify`, FAB do Expo Go desligado, Pixel/Galaxy real a 30% e 100% de brilho, checklist: banding no fundo, silhueta da moto legível, 'Profile GPU rendering' verde no scroll da home, 60fps na transição de etapa.",
+    "Dependências explícitas: `expo-haptics ~57.0.1` (instalar); remover dependência implícita de masked-view (não usar) ou declarar; sem Skia no P0/P1.",
+    "Manter um wordmark na home (top bar, `MOTOCHEFE` 13/900 + nada amarelo) — sem ele a tela vira 'mais um app dark'; identidade MotoChefe é marca + amarelo, não só amarelo.",
+    "Mapa do protótipo: ou um PNG estático real (export dark de Mapbox Static de SJC, embutido) com pin/rota em SVG por cima, ou cortar o bloco. Declarar Live Activity como fora do escopo Expo Go (dev build, fase Aride)."
+   ],
+   "must_cut": [
+    "`screen` LinearGradient de tela inteira e gradiente por `Surface` — banding garantido em OLED, ganho perceptual zero; o rim 1px faz o trabalho.",
+    "`groundShadow` via `feGaussianBlur` em runtime (RenderScript por draw no Android) — bake no asset.",
+    "Reflexo com MaskedView + parallax por `useAnimatedSensor(GRAVITY)` — re-raster por frame no Android; e parallax faz a moto 'flutuar' em vez de pousar (Tesla/Polestar não fazem). Cortar o parallax inteiro; reflexo só baked.",
+    "Skia: grain @0.04 (invisível no fundo, suaviza texto, mais uma surface por tela) e inner shadow — P2 que não muda categoria.",
+    "Blur real do tab bar no Android — imperceptível sobre #050505 e custa RenderNode a cada frame de scroll.",
+    "Duas marcas d'água tipográficas (‘CPx’ 200px na home + ‘EM EXECUÇÃO’ 96px no acompanhamento): o truque BMW usado duas vezes vira tique. Uma só, no acompanhamento.",
+    "Painel da home com `panelGlow` + `groundGlow` + ring pulse + dot pulse = 4 sinais vivos, contradiz a regra ≤3 da própria direção. Cortar o `panelGlow` na home.",
+    "Spec de `push` com bezier custom no native-stack e crossfade de crop com a mesma `source` — não implementáveis como escritos.",
+    "`DarkMap` desenhado à mão em SVG — lê como ilustração placeholder ao lado de um render fotorreal; ou mapa real estático ou nada.",
+    "`hero 64` para o dia escolhido no Agendar — um '14' de 64pt numa tela de reserva é teatro; `heroSm 48` já é o herói. Mesma nota para `watermark 200/900`: se a moto ocupa 108% da largura, o numeral atrás dela mal aparece — custo de legibilidade sem retorno.",
+    "`cachePolicy 'memory-disk'` e `transition cross-dissolve` em assets `require()` locais — no-op; não carregar spec com props que não fazem nada."
+   ]
+  }
+ ]
+}

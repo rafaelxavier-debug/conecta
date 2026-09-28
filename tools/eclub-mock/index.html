@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host e-Club (mock)</title>
+<style>
+	:root { color-scheme: dark; }
+	* { margin: 0; box-sizing: border-box; }
+	body { font-family: system-ui, sans-serif; background: #0b0b0c; color: #eee; height: 100dvh; display: flex; flex-direction: column; }
+	header { padding: 10px 14px; font-size: 12px; background: #151517; color: #9a9aa0; display: flex; justify-content: space-between; align-items: center; }
+	header b { color: #FFD400; }
+	iframe { border: 0; flex: 1; width: 100%; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+	<span>host page <b>mock</b> — bridge ativa</span>
+	<span id="status">aguardando ECLUB_READY…</span>
+</header>
+<iframe id="eclub" src="eclub.html"></iframe>
+
+<script>
+// Página HOST de referência (papel da Aride em produção).
+// Fala com o iframe e-Club via postMessage e repassa os eventos
+// relevantes pro app Flutter via JavaScriptChannel "EClubBridge".
+(function () {
+	const SOURCE = 'host-eclub-bridge';
+	const FAKE_JWT = 'eyJmYWtlIjoibW9jayJ9.eyJzdWIiOiJ1c2VyLTEifQ.assinatura-fake';
+
+	// Contrato com o app: o app injeta window.receiveHostToken(jwt) no load.
+	// Sem app (browser desktop), cai no FAKE_JWT.
+	let hostToken = null;
+	window.receiveHostToken = function (token) { hostToken = token; };
+
+	const STAGING_GUEST = 'https://motochefe.staging.eclubapp.com/';
+
+	const params = new URLSearchParams(location.search);
+	const scenario = params.get('scenario') || 'ok';
+	const guest = params.get('guest') || 'mock';
+	const frame = document.getElementById('eclub');
+	const statusEl = document.getElementById('status');
+
+	frame.src = (guest === 'staging') ?
+		STAGING_GUEST :
+		'eclub.html?scenario=' + encodeURIComponent(scenario);
+
+	function toApp(name, data) {
+		const envelope = { source: SOURCE, name: name };
+		if (data) envelope.data = data;
+
+		const raw = JSON.stringify(envelope);
+
+		if (window.EClubBridge && window.EClubBridge.postMessage) {
+			window.EClubBridge.postMessage(raw);
+		} else {
+			console.log('[toApp]', raw); // fallback pra teste em browser desktop
+		}
+	}
+
+	function toEclub(name, data) {
+		const envelope = { source: SOURCE, name: name };
+		if (data) envelope.data = data;
+
+		frame.contentWindow.postMessage(envelope, '*');
+	}
+
+	window.addEventListener('message', function (event) {
+		// Em produção: validar event.origin contra as 3 origens do e-Club (§3.1).
+		const msg = event.data;
+		if (!msg || msg.source !== SOURCE || typeof msg.name !== 'string') return;
+
+		statusEl.textContent = msg.name;
+
+		switch (msg.name) {
+			case 'ECLUB_READY':
+				toEclub('HOST_AUTH', { token: hostToken || FAKE_JWT });
+				break;
+			case 'ECLUB_AUTHENTICATED':
+			case 'ECLUB_AUTH_FAILED':
+			case 'ECLUB_NAVIGATE_BACK_TO_SUPER_APP':
+			case 'ECLUB_ERROR':
+				toApp(msg.name, msg.data);
+				break;
+		}
+	});
+})();
+</script>
+</body>
+</html>

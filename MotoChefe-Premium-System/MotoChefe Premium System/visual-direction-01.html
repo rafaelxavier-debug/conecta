@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTOCHEFE PREMIUM SYSTEM — Visual Direction 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   MOTOCHEFE PREMIUM SYSTEM — DESIGN TOKENS
+   ================================================================ */
+:root{
+  /* Brand */
+  --volt:#D4FF00;
+  --volt-deep:#B8DE00;
+  --volt-ink:#2A3300;          /* texto auxiliar sobre volt */
+  /* Urban Black scale */
+  --black-950:#0A0A0A;
+  --black-900:#121211;
+  --black-850:#1A1A18;
+  --black-800:#232321;
+  /* Concrete Gray scale */
+  --gray-700:#374151;
+  --gray-500:#6B7280;
+  --gray-400:#9CA3AF;
+  --gray-300:#C8CCD2;
+  /* Flow Blue */
+  --blue:#0EA5E9;
+  /* Backgrounds & surfaces */
+  --bg:#F6F6F2;
+  --surface-white:#FFFFFF;
+  --surface-soft:#ECECE6;
+  --surface-dark:var(--black-900);
+  --surface-elev:#FFFFFF;
+  --line-light:rgba(10,10,10,.07);
+  --line-dark:rgba(255,255,255,.09);
+  /* Radius */
+  --r-sm:12px; --r-md:18px; --r-lg:22px; --r-xl:26px; --r-hero:28px; --r-pill:999px;
+  --font:'Inter',-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:#0C0C0B;color:#fff;-webkit-font-smoothing:antialiased}
+
+/* ================= BOARD (prancha) ================= */
+.board{max-width:1500px;margin:0 auto;padding:64px 40px 120px}
+.board-head{margin-bottom:56px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--volt);text-transform:uppercase;margin-bottom:18px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--volt)}
+.board-head h1{font-size:clamp(34px,5vw,58px);font-weight:900;letter-spacing:-.035em;line-height:1.02}
+.board-head h1 span{color:var(--volt)}
+.board-head p{margin-top:16px;color:#8b8f96;font-size:14px;max-width:620px;line-height:1.6}
+.board-sec{margin-top:88px}
+.board-sec>h2{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6d7076;margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.board-sec>h2::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
+.screens{display:flex;flex-wrap:wrap;gap:34px;justify-content:center}
+.shot{display:flex;flex-direction:column;gap:14px;align-items:center}
+.shot .cap{font-size:12px;font-weight:600;color:#9a9ea5;letter-spacing:.04em}
+
+/* ================= PHONE FRAME ================= */
+.phone{width:375px;height:812px;background:var(--bg);border-radius:48px;overflow:hidden;position:relative;color:var(--black-950);
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 90px rgba(0,0,0,.55)}
+.phone.dark{background:var(--black-950);color:#fff}
+.scr{position:absolute;inset:0;padding:14px 20px 108px;overflow:hidden}
+.sb{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;padding:6px 8px 14px}
+.sb .sig{display:flex;gap:4px;align-items:flex-end}
+.sb .sig i{width:3px;background:currentColor;border-radius:1px;display:block}
+
+/* ================= SHARED APP COMPONENTS ================= */
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ava{width:42px;height:42px;border-radius:50%;flex:none;background:
+ radial-gradient(circle at 35% 30%,#4a4d52 0 30%,#2c2e31 70%);position:relative;overflow:hidden}
+.ava::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#7d8188 0 22%,transparent 23%),radial-gradient(circle at 50% 105%,#7d8188 0 42%,transparent 43%)}
+.hdr .hi{flex:1;line-height:1.25}
+.hdr .hello{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.hdr .loc{font-size:11.5px;color:var(--gray-500);display:flex;align-items:center;gap:4px;font-weight:500}
+.phone.dark .hdr .loc{color:var(--gray-400)}
+.rbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-light);background:transparent;display:flex;align-items:center;justify-content:center;position:relative}
+.phone.dark .rbtn{border-color:var(--line-dark)}
+.rbtn .dotn{position:absolute;top:9px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--volt);border:1.5px solid var(--bg)}
+
+.h6{font-size:13px;font-weight:700;letter-spacing:-.01em;margin:2px 0 10px}
+.h6 small{float:right;font-size:11px;color:var(--gray-500);font-weight:600}
+svg{display:block}
+
+/* Live Card / hero dark */
+.live{background:linear-gradient(160deg,var(--black-850),var(--black-950) 70%);border:1px solid var(--line-dark);border-radius:var(--r-hero);padding:18px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+.live .glow{position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(212,255,0,.14),transparent 65%)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-400)}
+.tag .pulse{width:6px;height:6px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 3px rgba(212,255,0,.18);animation:pp 1.6s infinite}
+@keyframes pp{50%{box-shadow:0 0 0 6px rgba(212,255,0,.05)}}
+.live .model{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:5px 0 2px}
+.live .meta{font-size:11.5px;color:var(--gray-400);font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,255,0,.1);color:var(--volt);border:1px solid rgba(212,255,0,.22);font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+
+/* Timeline horizontal */
+.tl{display:flex;align-items:center;margin:14px 0 6px}
+.tl .nd{width:8px;height:8px;border-radius:50%;background:var(--volt);flex:none}
+.tl .nd.cur{width:13px;height:13px;border:3px solid var(--volt);background:var(--black-950)}
+.tl .nd.fut{width:8px;height:8px;background:transparent;border:1.5px solid rgba(255,255,255,.22)}
+.tl .ln{flex:1;height:2px;background:var(--volt);opacity:.9}
+.tl .ln.fut{background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 5px,transparent 5px 10px)}
+.tl-lb{display:flex;justify-content:space-between;font-size:9.5px;color:var(--gray-400);font-weight:600}
+.tl-lb .on{color:var(--volt)}
+/* light variant */
+.tl.light .nd.cur{background:var(--surface-white)}
+.tl.light .nd.fut{border-color:rgba(10,10,10,.18)}
+.tl.light .ln.fut{background:repeating-linear-gradient(90deg,rgba(10,10,10,.15) 0 5px,transparent 5px 10px)}
+.tl-lb.light{color:var(--gray-500)}
+.tl-lb.light .on{color:#7d9900}
+
+/* CTA buttons */
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:var(--r-pill);background:var(--volt);color:var(--black-950);font-size:13.5px;font-weight:700;border:none;width:100%;letter-spacing:-.01em;cursor:pointer}
+.cta.split{justify-content:space-between;padding:0 6px 0 20px;height:56px}
+.cta.split .money{font-size:16px;font-weight:800}
+.cta.split .money small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--volt-ink);opacity:.75;text-transform:uppercase}
+.cta.split .act{background:rgba(10,10,10,.14);border-radius:999px;padding:13px 18px;font-size:12.5px;font-weight:700}
+.btn-ghost{height:44px;border-radius:var(--r-pill);background:transparent;border:1px solid var(--line-dark);color:#fff;font-size:12.5px;font-weight:600;width:100%;font-family:var(--font);cursor:pointer}
+
+/* Quick actions */
+.qa{display:flex;justify-content:space-between;margin:4px 2px 18px}
+.qa .it{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:var(--gray-700)}
+.qa .c{width:52px;height:52px;border-radius:50%;background:var(--black-950);display:flex;align-items:center;justify-content:center;position:relative}
+.qa .c svg{stroke:#fff}
+.qa .c .sp{position:absolute;stroke:var(--volt)}
+
+/* Cards claros */
+.card{background:var(--surface-white);border:1px solid var(--line-light);border-radius:var(--r-lg);padding:15px;margin-bottom:12px}
+.card .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.card .s{font-size:11px;color:var(--gray-500);font-weight:500;margin-top:2px}
+
+/* Bottom nav */
+.nav{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:var(--black-950);border:1px solid rgba(255,255,255,.06);border-radius:999px;padding:7px;display:flex;gap:4px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.nav i{width:46px;height:46px;border-radius:50%;background:var(--black-800);display:flex;align-items:center;justify-content:center}
+.nav i svg{stroke:#b9bcc1}
+.nav i.on{background:var(--volt)}
+.nav i.on svg{stroke:var(--black-950)}
+
+/* Mapa dark */
+.map{border-radius:var(--r-md);position:relative;overflow:hidden;background:
+ radial-gradient(circle at 22% 30%,#20211e 0 5%,transparent 6%),
+ radial-gradient(circle at 74% 68%,#20211e 0 5%,transparent 6%),
+ repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,255,255,.03) 34px 35px),
+ repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.03) 34px 35px),
+ linear-gradient(120deg,#161715 45%,#191a17 45% 62%,#161715 62%)}
+.map .rt{position:absolute;height:2.5px;background:var(--volt);border-radius:2px;box-shadow:0 0 10px rgba(212,255,0,.4)}
+.map .pin{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--volt)}
+.map .pin.b{background:var(--blue);box-shadow:0 0 8px rgba(14,165,233,.5)}
+
+/* Scooter line-art */
+.moto-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.moto-stage::before{content:"";position:absolute;inset:auto 8% 14%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,255,0,.35),transparent)}
+.moto-stage .halo{position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(212,255,0,.12),transparent 60%);top:-30px}
+
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line-light);background:var(--surface-white);font-size:11.5px;font-weight:600;color:var(--gray-700)}
+.chip.on{background:var(--black-950);color:#fff;border-color:var(--black-950)}
+.phone.dark .chip{background:var(--black-800);border-color:var(--line-dark);color:var(--gray-300)}
+.phone.dark .chip.on{background:var(--volt);color:var(--black-950);border-color:var(--volt)}
+
+/* stat tiles */
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--black-850);border:1px solid var(--line-dark);border-radius:var(--r-md);padding:12px 13px}
+.stat .k{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:5px}
+.stat .v{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.stat .v em{font-style:normal;font-size:10px;color:var(--gray-400);font-weight:600}
+.stat .v.volt{color:var(--volt)}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;background:var(--volt)}
+
+/* list rows */
+.rowitem{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line-dark)}
+.rowitem:last-child{border-bottom:none}
+.rowitem .ic{width:38px;height:38px;border-radius:14px;background:var(--black-800);display:flex;align-items:center;justify-content:center;flex:none}
+.rowitem .ic svg{stroke:var(--volt)}
+.rowitem .tx{flex:1;line-height:1.3}
+.rowitem .tx b{font-size:12.5px;font-weight:700;display:block;letter-spacing:-.01em}
+.rowitem .tx span{font-size:10.5px;color:var(--gray-400);font-weight:500}
+.chev{color:var(--gray-500)}
+
+/* Segmented */
+.segc{display:flex;background:var(--surface-soft);border-radius:999px;padding:4px;margin-bottom:14px}
+.segc b{flex:1;text-align:center;font-size:12px;font-weight:600;padding:10px;border-radius:999px;color:var(--gray-500)}
+.segc b.on{background:var(--black-950);color:#fff}
+
+/* mechanic card */
+.mech{display:flex;align-items:center;gap:12px;background:var(--black-850);border:1px solid var(--line-dark);border-radius:var(--r-lg);padding:13px;margin-bottom:12px}
+.mech .ph{width:44px;height:44px;border-radius:16px;background:radial-gradient(circle at 40% 30%,#565a60 0 30%,#33363a 70%);flex:none;position:relative;overflow:hidden}
+.mech .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#83878e 0 20%,transparent 21%),radial-gradient(circle at 50% 108%,#83878e 0 40%,transparent 41%)}
+.mech .in{flex:1;line-height:1.3}
+.mech .in b{font-size:13px;font-weight:700;display:block}
+.mech .in span{font-size:10.5px;color:var(--gray-400)}
+.mech .st{font-size:9.5px;color:var(--volt);font-weight:700;display:flex;gap:5px;align-items:center;margin-top:3px}
+.mech .call{width:40px;height:40px;border-radius:50%;background:var(--volt);display:flex;align-items:center;justify-content:center;flex:none}
+.mech .call svg{stroke:var(--black-950)}
+
+/* orçamento lines */
+.oline{display:flex;justify-content:space-between;font-size:12.5px;padding:9px 0;border-bottom:1px dashed var(--line-light);font-weight:500;color:var(--gray-700)}
+.oline b{font-weight:700;color:var(--black-950)}
+.oline.tot{border:none;padding-top:14px;font-size:14px}
+.oline.tot b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.oline .off{color:#7d9900;font-weight:700}
+
+/* product cards */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.prod{background:var(--surface-white);border:1px solid var(--line-light);border-radius:var(--r-lg);padding:10px;position:relative}
+.prod .img{height:92px;border-radius:14px;margin-bottom:9px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.prod .img.a{background:linear-gradient(150deg,#1c1d1a,#0f100e)}
+.prod .img.b{background:linear-gradient(150deg,#24261f,#121310)}
+.prod .fav{position:absolute;top:16px;right:16px}
+.prod b{font-size:12px;font-weight:700;letter-spacing:-.01em;display:block}
+.prod .cmp{font-size:9.5px;color:var(--gray-500);font-weight:600;margin:2px 0 7px}
+.prod .buy{display:flex;justify-content:space-between;align-items:center}
+.prod .pr{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.prod .add{width:30px;height:30px;border-radius:50%;background:var(--black-950);display:flex;align-items:center;justify-content:center}
+.prod .add svg{stroke:var(--volt)}
+
+/* ============ FOUNDATIONS (prancha inferior) ============ */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.fcard{background:#141413;border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:26px}
+.fcard h3{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7c8087;margin-bottom:18px}
+.sw-row{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:86px}
+.sw .c{height:60px;border-radius:14px;border:1px solid rgba(255,255,255,.08);margin-bottom:7px}
+.sw b{font-size:10.5px;font-weight:700;display:block}
+.sw span{font-size:9.5px;color:#7c8087;font-weight:600}
+.type-row{display:flex;align-items:baseline;gap:16px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.type-row:last-child{border:none}
+.type-row .lb{width:86px;flex:none;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7c8087}
+.demo-col{display:flex;flex-direction:column;gap:12px}
+.demo-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sbadge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+.sbadge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.foot{margin-top:100px;text-align:center;color:#5c5f65;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.foot b{color:var(--volt)}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- ============ HEADER DA PRANCHA ============ -->
+  <div class="board-head">
+    <div class="kicker">MotoChefe Brasil · Design Language</div>
+    <h1>MOTOCHEFE<br>PREMIUM SYSTEM <span>—</span> VISUAL DIRECTION <span>01</span></h1>
+    <p>Linguagem visual proprietária do ecossistema MotoChefe Conecta. Premium Urban Mobility: Electric Volt como assinatura, superfícies Urban Black em camadas, tipografia compacta e componentes vivos que respondem "o que está acontecendo agora" e "qual o próximo passo".</p>
+  </div>
+
+  <!-- ============ TELAS ============ -->
+  <div class="board-sec">
+    <h2>Direção aplicada — 6 telas núcleo</h2>
+    <div class="screens">
+
+      <!-- ============ 1. HOME ============ -->
+      <div class="shot">
+        <div class="phone">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="hdr">
+              <div class="ava"></div>
+              <div class="hi"><div class="hello">Olá, Rafael</div><div class="loc">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Unidade Barra · RJ</div></div>
+              <button class="rbtn"><span class="dotn"></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+            </div>
+
+            <!-- Live Card -->
+            <div class="live">
+              <div class="glow"></div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                  <div class="tag"><span class="pulse"></span>SUA MOTO · AGORA</div>
+                  <div class="model">MotoChefe X4</div>
+                  <div class="meta">Oficina MotoChefe Barra</div>
+                </div>
+                <span class="badge">Em manutenção</span>
+              </div>
+              <div class="tl">
+                <span class="nd"></span><span class="ln"></span><span class="nd"></span><span class="ln"></span><span class="nd cur"></span><span class="ln fut"></span><span class="nd fut"></span>
+              </div>
+              <div class="tl-lb"><span>Recebida</span><span>Diagnóstico</span><span class="on">Manutenção</span><span>Pronta</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+                <div><div class="tag" style="letter-spacing:.08em">PREVISÃO</div><div style="font-size:14px;font-weight:800;margin-top:2px">Hoje · 17:30</div></div>
+                <button class="cta" style="width:auto;height:42px;padding:0 20px;font-size:12.5px">Acompanhar serviço</button>
+              </div>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="qa">
+              <div class="it"><span class="c">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path class="sp" d="M7 17h6l3-7h3M13 10H8"/></svg>
+              </span>Minha Moto</div>
+              <div class="it"><span class="c">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/><circle class="sp" cx="18.5" cy="18.5" r="2.5"/></svg>
+              </span>Oficina</div>
+              <div class="it"><span class="c">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path class="sp" d="m3 8 9 5 9-5M12 13v8"/></svg>
+              </span>Peças</div>
+              <div class="it"><span class="c">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 12a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-2v-6h4M3 12v5a2 2 0 0 0 2 2h2v-6H3"/><path class="sp" d="M12 3a9 9 0 0 1 9 9"/></svg>
+              </span>Suporte</div>
+            </div>
+
+            <!-- Próxima revisão -->
+            <div class="h6">Para você <small>ver tudo</small></div>
+            <div class="card" style="display:flex;gap:12px;align-items:center">
+              <div style="width:42px;height:42px;border-radius:16px;background:var(--black-950);display:flex;align-items:center;justify-content:center;flex:none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4FF00" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+              </div>
+              <div style="flex:1"><div class="t">Próxima revisão</div><div class="s">5.000 km · faltam 770 km</div></div>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg>
+            </div>
+
+            <!-- Oferta com imagem -->
+            <div class="card" style="padding:0;overflow:hidden;border:none">
+              <div style="height:104px;background:linear-gradient(115deg,#101110 30%,#1b1d17);position:relative;display:flex;align-items:center">
+                <div style="position:absolute;right:-20px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(212,255,0,.16),transparent 60%)"></div>
+                <svg width="120" height="72" viewBox="0 0 200 120" fill="none" stroke="#D4FF00" stroke-width="2" style="position:absolute;right:14px;bottom:10px;opacity:.9">
+                  <circle cx="48" cy="92" r="20"/><circle cx="48" cy="92" r="7"/>
+                  <circle cx="156" cy="92" r="20"/><circle cx="156" cy="92" r="7"/>
+                  <path d="M68 92h44M112 92c6-26 22-40 40-44M150 46l-14-6M96 92 82 52c-3-8-9-12-18-12H52M60 40l-8-12h16M112 92c-2-16-12-26-28-28"/>
+                </svg>
+                <div style="padding:16px 18px;color:#fff;position:relative">
+                  <div class="tag" style="color:#D4FF00;letter-spacing:.14em">OFERTA CONECTA</div>
+                  <div style="font-size:14.5px;font-weight:800;letter-spacing:-.01em;margin-top:4px;line-height:1.25">Revisão completa<br>com 20% off</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <i class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-7h3M13 10H8"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            </div>
+          </div>
+        </div>
+        <div class="cap">01 · Home</div>
+      </div>
+
+      <!-- ============ 2. MINHA MOTO ============ -->
+      <div class="shot">
+        <div class="phone dark">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="hdr">
+              <button class="rbtn" style="border-color:var(--line-dark)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="hi" style="text-align:center"><div class="hello">Minha Moto</div></div>
+              <button class="rbtn" style="border-color:var(--line-dark)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+            </div>
+
+            <!-- Hero da scooter -->
+            <div class="moto-stage" style="height:210px;margin-bottom:6px">
+              <div class="halo"></div>
+              <svg width="300" height="180" viewBox="0 0 200 120" fill="none" stroke="#EDEFE9" stroke-width="1.6">
+                <circle cx="48" cy="92" r="21"/><circle cx="48" cy="92" r="7.5" stroke="#D4FF00"/>
+                <circle cx="156" cy="92" r="21"/><circle cx="156" cy="92" r="7.5" stroke="#D4FF00"/>
+                <path d="M68 92h44"/>
+                <path d="M112 92c6-26 22-40 40-44"/>
+                <path d="M150 46l-14-6"/>
+                <path d="M96 92 82 52c-3-8-9-12-18-12H52"/>
+                <path d="M60 40l-8-12h16"/>
+                <path d="M112 92c-2-16-12-26-28-28" stroke="#D4FF00"/>
+                <path d="M40 36c8-6 20-8 30-4" stroke-dasharray="2 4" opacity=".5"/>
+              </svg>
+            </div>
+            <div style="text-align:center;margin-bottom:16px">
+              <div class="tag" style="justify-content:center;display:flex"><span class="pulse"></span>CONECTADA · ONLINE</div>
+              <div style="font-size:24px;font-weight:900;letter-spacing:-.03em;margin-top:5px">MotoChefe X4</div>
+              <div style="font-size:11px;color:var(--gray-400);font-weight:600;margin-top:2px">Placa RJX-4E20 · Volt Edition</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+              <div class="stat"><div class="k">Bateria</div><div class="v volt">87<em>%</em></div><div class="bar"><i style="width:87%"></i></div></div>
+              <div class="stat"><div class="k">Autonomia</div><div class="v">74<em>km</em></div><div class="bar"><i style="width:62%;background:rgba(255,255,255,.35)"></i></div></div>
+              <div class="stat"><div class="k">Odômetro</div><div class="v">4.230<em>km</em></div><div class="bar"><i style="width:84%;background:rgba(255,255,255,.35)"></i></div></div>
+            </div>
+
+            <!-- Lista -->
+            <div style="background:var(--black-850);border:1px solid var(--line-dark);border-radius:var(--r-xl);padding:6px 15px">
+              <div class="rowitem">
+                <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></span>
+                <div class="tx"><b>Próxima revisão</b><span>5.000 km · agendar até 12 set</span></div>
+                <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+              <div class="rowitem">
+                <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <div class="tx"><b>Garantia ativa</b><span>Válida até fev 2028</span></div>
+                <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+              <div class="rowitem">
+                <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></span>
+                <div class="tx"><b>Documentação</b><span>CRLV digital · em dia</span></div>
+                <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+              <div class="rowitem">
+                <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+                <div class="tx"><b>Histórico de serviços</b><span>6 registros</span></div>
+                <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+            </div>
+
+            <div class="nav">
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/></svg></i>
+              <i class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-7h3M13 10H8"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            </div>
+          </div>
+        </div>
+        <div class="cap">02 · Minha Moto</div>
+      </div>
+
+      <!-- ============ 3. OFICINA — EM ANDAMENTO ============ -->
+      <div class="shot">
+        <div class="phone">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="hdr">
+              <button class="rbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="hi" style="text-align:center"><div class="hello">Oficina</div></div>
+              <button class="rbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+            </div>
+
+            <div class="segc"><b class="on">Em andamento</b><b>Histórico</b></div>
+
+            <!-- Live Card oficina -->
+            <div class="live">
+              <div class="glow"></div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                  <div class="tag"><span class="pulse"></span>SERVIÇO #10432 · AO VIVO</div>
+                  <div class="model">MotoChefe X4</div>
+                  <div class="meta">MotoChefe Barra · Box 03</div>
+                </div>
+                <span class="badge">Em diagnóstico</span>
+              </div>
+              <div class="tl">
+                <span class="nd"></span><span class="ln"></span><span class="nd cur"></span><span class="ln fut"></span><span class="nd fut"></span><span class="ln fut"></span><span class="nd fut"></span>
+              </div>
+              <div class="tl-lb"><span>Recebida</span><span class="on">Diagnóstico</span><span>Execução</span><span>Pronta</span></div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <button class="cta" style="height:42px;font-size:12.5px">Acompanhar ao vivo</button>
+              </div>
+            </div>
+
+            <!-- Mecânico -->
+            <div class="mech">
+              <div class="ph"></div>
+              <div class="in">
+                <b>Carlos Mendes</b>
+                <span>Técnico responsável · MotoChefe Barra</span>
+                <div class="st"><span class="pulse" style="width:5px;height:5px;border-radius:50%;background:var(--volt);display:inline-block"></span>Trabalhando na sua moto</div>
+              </div>
+              <span class="call"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.6 10.8a16 16 0 0 0 4.6 4.6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+            </div>
+
+            <!-- Atualizações -->
+            <div class="h6">Atualizações <small>hoje</small></div>
+            <div class="card">
+              <div style="display:flex;gap:11px;align-items:flex-start;padding-bottom:11px;border-bottom:1px solid var(--line-light);margin-bottom:11px">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--volt);margin-top:4px;flex:none;box-shadow:0 0 0 3px rgba(212,255,0,.2)"></span>
+                <div style="flex:1;line-height:1.35"><b style="font-size:12px">Diagnóstico iniciado</b><div class="s">Verificação do sistema elétrico e freios</div></div>
+                <span class="s" style="font-weight:600">14:32</span>
+              </div>
+              <div style="display:flex;gap:11px;align-items:flex-start">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--gray-300);margin-top:4px;flex:none"></span>
+                <div style="flex:1;line-height:1.35"><b style="font-size:12px">Moto recebida</b><div class="s">Check-in realizado na unidade Barra</div></div>
+                <span class="s" style="font-weight:600">13:05</span>
+              </div>
+            </div>
+
+            <div class="nav">
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-7h3M13 10H8"/></svg></i>
+              <i class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            </div>
+          </div>
+        </div>
+        <div class="cap">03 · Oficina — moto em andamento</div>
+      </div>
+
+      <!-- ============ 4. ORÇAMENTO ============ -->
+      <div class="shot">
+        <div class="phone">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="hdr">
+              <button class="rbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="hi" style="text-align:center"><div class="hello">Orçamento #1043</div></div>
+              <button class="rbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M8 12l4 4 4-4"/></svg></button>
+            </div>
+
+            <!-- contexto -->
+            <div class="live" style="padding:15px;margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div class="tag">MOTOCHEFE X4 · BARRA</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px">Diagnóstico concluído</div>
+                  <div class="meta" style="margin-top:2px">Hoje · 15:12 · Técnico Carlos Mendes</div>
+                </div>
+                <span class="badge">Aguardando aprovação</span>
+              </div>
+            </div>
+
+            <!-- itens -->
+            <div class="h6">Serviços</div>
+            <div class="card" style="padding:6px 15px">
+              <div class="oline"><span>Troca de pastilhas de freio</span><b>R$ 129,90</b></div>
+              <div class="oline"><span>Revisão sistema elétrico</span><b>R$ 89,00</b></div>
+              <div class="oline"><span>Atualização de firmware</span><b>Incluída</b></div>
+            </div>
+            <div class="h6">Peças</div>
+            <div class="card" style="padding:6px 15px">
+              <div class="oline"><span>Par de pastilhas cerâmicas</span><b>R$ 148,00</b></div>
+              <div class="oline"><span>Fluido de freio DOT4</span><b>R$ 42,00</b></div>
+            </div>
+            <div class="card" style="padding:8px 15px">
+              <div class="oline"><span>Subtotal</span><b>R$ 408,90</b></div>
+              <div class="oline"><span>Mão de obra</span><b>R$ 120,00</b></div>
+              <div class="oline"><span>Desconto Conecta</span><b class="off">− R$ 42,00</b></div>
+              <div class="oline tot"><span style="font-weight:700;color:var(--black-950)">Total</span><b>R$ 486,90</b></div>
+            </div>
+
+            <button class="cta split">
+              <span class="money"><small>Total</small>R$ 486,90</span>
+              <span class="act">Aprovar orçamento</span>
+            </button>
+            <div style="display:flex;gap:18px;justify-content:center;margin-top:13px;font-size:11.5px;font-weight:600;color:var(--gray-500)">
+              <span>Ver detalhes</span><span style="opacity:.35">·</span><span>Recusar</span><span style="opacity:.35">·</span><span>Falar com oficina</span>
+            </div>
+          </div>
+        </div>
+        <div class="cap">04 · Orçamento — aguardando aprovação</div>
+      </div>
+
+      <!-- ============ 5. ACOMPANHAMENTO ============ -->
+      <div class="shot">
+        <div class="phone dark">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="hdr">
+              <button class="rbtn" style="border-color:var(--line-dark)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div class="hi" style="text-align:center"><div class="hello">Acompanhamento</div></div>
+              <button class="rbtn" style="border-color:var(--line-dark)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+            </div>
+
+            <!-- Mapa / unidade -->
+            <div class="map" style="height:150px;margin-bottom:14px">
+              <span class="rt" style="left:16%;top:58%;width:40%;transform:rotate(-16deg)"></span>
+              <span class="rt" style="left:52%;top:44%;width:26%;transform:rotate(9deg)"></span>
+              <span class="pin" style="left:14%;top:60%"></span>
+              <span class="pin b" style="left:79%;top:44%"></span>
+              <div style="position:absolute;left:12px;bottom:12px;background:rgba(10,10,10,.75);backdrop-filter:blur(6px);border:1px solid var(--line-dark);border-radius:12px;padding:8px 12px;font-size:10px;font-weight:700;display:flex;gap:6px;align-items:center">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0EA5E9" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                MotoChefe Barra · Box 03
+              </div>
+            </div>
+
+            <!-- status agora -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div>
+                <div class="tag"><span class="pulse"></span>AGORA</div>
+                <div style="font-size:19px;font-weight:900;letter-spacing:-.02em;margin-top:3px">Em execução</div>
+                <div style="font-size:11px;color:var(--gray-400);font-weight:600">Previsão de conclusão · hoje, 17:30</div>
+              </div>
+              <div style="width:56px;height:56px;border-radius:50%;border:3px solid rgba(212,255,0,.18);display:flex;align-items:center;justify-content:center;position:relative">
+                <div style="position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:var(--volt);transform:rotate(120deg)"></div>
+                <b style="font-size:13px;font-weight:800;color:var(--volt)">68%</b>
+              </div>
+            </div>
+
+            <!-- timeline vertical -->
+            <div style="background:var(--black-850);border:1px solid var(--line-dark);border-radius:var(--r-xl);padding:17px 17px 9px">
+              <div style="display:flex;gap:13px">
+                <div style="display:flex;flex-direction:column;align-items:center;padding-top:3px">
+                  <span style="width:9px;height:9px;border-radius:50%;background:var(--volt)"></span>
+                  <span style="width:2px;flex:1;background:var(--volt)"></span>
+                  <span style="width:9px;height:9px;border-radius:50%;background:var(--volt)"></span>
+                  <span style="width:2px;flex:1;background:var(--volt)"></span>
+                  <span style="width:14px;height:14px;border-radius:50%;border:3.5px solid var(--volt);background:var(--black-850);box-shadow:0 0 0 4px rgba(212,255,0,.12)"></span>
+                  <span style="width:2px;flex:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.2) 0 4px,transparent 4px 8px)"></span>
+                  <span style="width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25)"></span>
+                </div>
+                <div style="flex:1">
+                  <div style="padding-bottom:15px"><b style="font-size:12.5px;font-weight:700">Moto recebida</b><div style="font-size:10.5px;color:var(--gray-400);font-weight:500">Check-in · 13:05</div></div>
+                  <div style="padding-bottom:15px"><b style="font-size:12.5px;font-weight:700">Diagnóstico concluído</b><div style="font-size:10.5px;color:var(--gray-400);font-weight:500">Orçamento aprovado · 15:40</div></div>
+                  <div style="padding-bottom:15px"><b style="font-size:12.5px;font-weight:700;color:var(--volt)">Serviço em execução</b><div style="font-size:10.5px;color:var(--gray-400);font-weight:500">Troca de pastilhas + revisão elétrica</div></div>
+                  <div style="padding-bottom:9px"><b style="font-size:12.5px;font-weight:700;color:var(--gray-400)">Testes finais e retirada</b><div style="font-size:10.5px;color:var(--gray-500);font-weight:500">Previsto · 17:30</div></div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-ghost" style="margin-top:13px">Falar com a oficina</button>
+
+            <div class="nav">
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-7h3M13 10H8"/></svg></i>
+              <i class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            </div>
+          </div>
+        </div>
+        <div class="cap">05 · Acompanhamento em tempo real</div>
+      </div>
+
+      <!-- ============ 6. LOJA ============ -->
+      <div class="shot">
+        <div class="phone">
+          <div class="scr">
+            <div class="sb"><span>9:41</span><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span></div>
+            <div class="hdr">
+              <div class="hi"><div class="hello">Loja Conecta</div><div class="loc">Compatível com sua X4</div></div>
+              <button class="rbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="dotn" style="top:8px;right:9px"></span></button>
+            </div>
+
+            <div style="display:flex;gap:9px;margin-bottom:14px">
+              <div style="flex:1;display:flex;align-items:center;gap:9px;background:var(--surface-soft);border-radius:999px;height:46px;padding:0 16px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span style="font-size:12.5px;color:var(--gray-500);font-weight:500">Buscar peças e acessórios</span>
+              </div>
+              <span style="width:46px;height:46px;border-radius:50%;background:var(--black-950);display:flex;align-items:center;justify-content:center;flex:none">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4FF00" stroke-width="1.5"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              </span>
+            </div>
+
+            <div class="chips" style="margin-bottom:16px">
+              <span class="chip on">Tudo</span><span class="chip">Freios</span><span class="chip">Bateria</span><span class="chip">Pneus</span><span class="chip">Capacetes</span>
+            </div>
+
+            <!-- destaque -->
+            <div class="live" style="padding:0;overflow:hidden;margin-bottom:14px">
+              <div style="display:flex;align-items:center">
+                <div style="padding:17px 0 17px 18px;flex:1;position:relative;z-index:1">
+                  <div class="tag" style="color:var(--volt)">VOLT SERIES</div>
+                  <div style="font-size:15.5px;font-weight:800;letter-spacing:-.01em;margin:4px 0 8px;line-height:1.2">Bateria de longo<br>alcance 72V</div>
+                  <span class="badge" style="background:var(--volt);color:var(--black-950);border-color:var(--volt)">R$ 2.890</span>
+                </div>
+                <div style="width:150px;height:128px;position:relative;flex:none">
+                  <div style="position:absolute;inset:0;background:radial-gradient(circle at 60% 45%,rgba(212,255,0,.18),transparent 62%)"></div>
+                  <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#EDEFE9" stroke-width="1" style="position:absolute;left:36px;top:26px">
+                    <rect x="5" y="7" width="14" height="12" rx="2.5"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="m12.6 10-2.4 3.4h3.4L11.2 17" stroke="#D4FF00" stroke-width="1.4"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="pgrid">
+              <div class="prod">
+                <div class="img a">
+                  <div class="fav"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b8f96" stroke-width="1.6"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div>
+                  <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#EDEFE9" stroke-width=".9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" stroke="#D4FF00" stroke-width="1.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/></svg>
+                </div>
+                <b>Disco de freio dianteiro</b>
+                <div class="cmp">✓ Compatível · X4, X3</div>
+                <div class="buy"><span class="pr">R$ 189</span><span class="add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span></div>
+              </div>
+              <div class="prod">
+                <div class="img b">
+                  <div class="fav"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b8f96" stroke-width="1.6"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg></div>
+                  <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#EDEFE9" stroke-width=".9"><path d="M12 3a8.5 8.5 0 0 0-8.5 8.5V15a2 2 0 0 0 2 2H8v-5.5H5.5a6.5 6.5 0 0 1 13 0H16V17h2.5a2 2 0 0 0 2-2v-3.5A8.5 8.5 0 0 0 12 3Z"/><path d="M9 20c1 .8 2 1.2 3 1.2s2-.4 3-1.2" stroke="#D4FF00" stroke-width="1.2"/></svg>
+                </div>
+                <b>Capacete Urban Volt</b>
+                <div class="cmp">Tamanhos P – GG</div>
+                <div class="buy"><span class="pr">R$ 449</span><span class="add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span></div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-7h3M13 10H8"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/></svg></i>
+              <i class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></i>
+              <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+            </div>
+          </div>
+        </div>
+        <div class="cap">06 · Loja / Peças</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ FUNDAÇÕES ============ -->
+  <div class="board-sec">
+    <h2>Fundações</h2>
+    <div class="fgrid">
+
+      <div class="fcard">
+        <h3>Paleta oficial</h3>
+        <div class="sw-row">
+          <div class="sw"><div class="c" style="background:#D4FF00"></div><b>Electric Volt</b><span>#D4FF00</span></div>
+          <div class="sw"><div class="c" style="background:#0A0A0A"></div><b>Black 950</b><span>#0A0A0A</span></div>
+          <div class="sw"><div class="c" style="background:#121211"></div><b>Black 900</b><span>#121211</span></div>
+          <div class="sw"><div class="c" style="background:#1A1A18"></div><b>Black 850</b><span>#1A1A18</span></div>
+          <div class="sw"><div class="c" style="background:#232321"></div><b>Black 800</b><span>#232321</span></div>
+          <div class="sw"><div class="c" style="background:#6B7280"></div><b>Concrete</b><span>#6B7280</span></div>
+          <div class="sw"><div class="c" style="background:#0EA5E9"></div><b>Flow Blue</b><span>#0EA5E9</span></div>
+          <div class="sw"><div class="c" style="background:#F6F6F2"></div><b>Bg Primary</b><span>#F6F6F2</span></div>
+          <div class="sw"><div class="c" style="background:#ECECE6"></div><b>Surface Soft</b><span>#ECECE6</span></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3>Tipografia — Inter</h3>
+        <div class="type-row"><span class="lb">Display XL</span><span style="font-size:34px;font-weight:900;letter-spacing:-.035em">MotoChefe X4</span></div>
+        <div class="type-row"><span class="lb">Heading 1</span><span style="font-size:24px;font-weight:800;letter-spacing:-.025em">Em manutenção</span></div>
+        <div class="type-row"><span class="lb">Title</span><span style="font-size:16px;font-weight:700;letter-spacing:-.01em">Próxima revisão</span></div>
+        <div class="type-row"><span class="lb">Body</span><span style="font-size:14px;font-weight:500;color:#c9ccd1">Oficina MotoChefe Barra · Box 03</span></div>
+        <div class="type-row"><span class="lb">Label</span><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#7c8087">SUA MOTO · AGORA</span></div>
+        <div class="type-row"><span class="lb">Micro</span><span style="font-size:9.5px;font-weight:600;color:#7c8087">Previsto · hoje, 17:30</span></div>
+      </div>
+
+      <div class="fcard">
+        <h3>Botões</h3>
+        <div class="demo-col" style="max-width:330px">
+          <button class="cta">Agendar serviço</button>
+          <button class="cta split"><span class="money"><small>Total</small>R$ 486,90</span><span class="act">Aprovar orçamento</span></button>
+          <div class="demo-row">
+            <button class="btn-ghost" style="width:auto;padding:0 22px">Ghost</button>
+            <button style="height:44px;border-radius:999px;background:#232321;border:none;color:#fff;font-family:var(--font);font-size:12.5px;font-weight:600;padding:0 22px">Dark</button>
+            <span style="width:44px;height:44px;border-radius:50%;background:#D4FF00;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fcard" style="background:#F6F6F2;color:#0A0A0A">
+        <h3 style="color:#8a8d92">Live Card + Timeline</h3>
+        <div class="live" style="margin-bottom:0">
+          <div class="glow"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div class="tag"><span class="pulse"></span>MOTOCHEFE LIVE CARD</div>
+              <div class="model">MotoChefe X4</div>
+              <div class="meta">MotoChefe Barra · Box 03</div>
+            </div>
+            <span class="badge">Em diagnóstico</span>
+          </div>
+          <div class="tl"><span class="nd"></span><span class="ln"></span><span class="nd cur"></span><span class="ln fut"></span><span class="nd fut"></span><span class="ln fut"></span><span class="nd fut"></span></div>
+          <div class="tl-lb"><span>Recebida</span><span class="on">Diagnóstico</span><span>Execução</span><span>Pronta</span></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3>Quick Actions</h3>
+        <div class="qa" style="max-width:300px;margin:0">
+          <div class="it" style="color:#c9ccd1"><span class="c" style="background:#232321">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="#fff"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path stroke="#D4FF00" d="M7 17h6l3-7h3M13 10H8"/></svg>
+          </span>Minha Moto</div>
+          <div class="it" style="color:#c9ccd1"><span class="c" style="background:#232321">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="#fff"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/><circle stroke="#D4FF00" cx="18.5" cy="18.5" r="2.5"/></svg>
+          </span>Oficina</div>
+          <div class="it" style="color:#c9ccd1"><span class="c" style="background:#232321">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="#fff"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path stroke="#D4FF00" d="m3 8 9 5 9-5M12 13v8"/></svg>
+          </span>Peças</div>
+          <div class="it" style="color:#c9ccd1"><span class="c" style="background:#232321">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke="#fff"><path d="M3 12a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-2v-6h4M3 12v5a2 2 0 0 0 2 2h2v-6H3"/><path stroke="#D4FF00" d="M12 3a9 9 0 0 1 9 9"/></svg>
+          </span>Suporte</div>
+        </div>
+      </div>
+
+      <div class="fcard" style="background:#F6F6F2;color:#0A0A0A">
+        <h3 style="color:#8a8d92">Chips + Segmented</h3>
+        <div class="demo-col">
+          <div class="chips">
+            <span class="chip on">Tudo</span><span class="chip">Freios</span><span class="chip">Bateria</span><span class="chip" style="opacity:.45">Indisponível</span>
+          </div>
+          <div class="segc" style="max-width:280px;margin:0"><b class="on">Em andamento</b><b>Histórico</b></div>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3>Status semânticos</h3>
+        <div class="demo-row">
+          <span class="sbadge" style="background:rgba(212,255,0,.1);color:#D4FF00;border:1px solid rgba(212,255,0,.25)"><i></i>Em progresso</span>
+          <span class="sbadge" style="background:rgba(52,211,153,.1);color:#34D399;border:1px solid rgba(52,211,153,.25)"><i></i>Concluído</span>
+          <span class="sbadge" style="background:rgba(251,191,36,.1);color:#FBBF24;border:1px solid rgba(251,191,36,.25)"><i></i>Atenção</span>
+          <span class="sbadge" style="background:rgba(248,113,113,.1);color:#F87171;border:1px solid rgba(248,113,113,.25)"><i></i>Erro</span>
+          <span class="sbadge" style="background:rgba(14,165,233,.1);color:#0EA5E9;border:1px solid rgba(14,165,233,.25)"><i></i>Informativo</span>
+        </div>
+      </div>
+
+      <div class="fcard">
+        <h3>Bottom Navigation</h3>
+        <div style="position:relative;height:76px;display:flex;justify-content:center;align-items:center;background:#F6F6F2;border-radius:18px">
+          <div class="nav" style="position:static;transform:none">
+            <i class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/></svg></i>
+            <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 17h6l3-7h3M13 10H8"/></svg></i>
+            <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3Z"/></svg></i>
+            <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.5h-13a1 1 0 0 1-1-1.5L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></i>
+            <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>
+          </div>
+        </div>
+        <p style="font-size:10.5px;color:#7c8087;margin-top:12px;line-height:1.5">Pill flutuante Urban Black · item ativo em círculo Electric Volt · indicador desliza 180–240ms ease-out.</p>
+      </div>
+
+      <div class="fcard">
+        <h3>Radius & Motion</h3>
+        <div class="demo-row" style="margin-bottom:16px">
+          <div style="width:52px;height:52px;border-radius:12px;background:#232321;border:1px solid rgba(255,255,255,.08)"></div>
+          <div style="width:52px;height:52px;border-radius:18px;background:#232321;border:1px solid rgba(255,255,255,.08)"></div>
+          <div style="width:52px;height:52px;border-radius:22px;background:#232321;border:1px solid rgba(255,255,255,.08)"></div>
+          <div style="width:52px;height:52px;border-radius:28px;background:#232321;border:1px solid rgba(255,255,255,.08)"></div>
+          <div style="width:80px;height:44px;border-radius:999px;background:#D4FF00"></div>
+        </div>
+        <p style="font-size:10.5px;color:#7c8087;line-height:1.6">SM 12 · MD 18 · LG 22 · Hero 28 · Pill 999.<br>Tap: scale .97, 120–160ms · Cards: 180–240ms · Live pulse: 1.6s · sensação precisa, rápida, mecânica.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="foot">MOTOCHEFE CONECTA · <b>PREMIUM URBAN MOBILITY EXPERIENCE</b> · VISUAL DIRECTION 01</div>
+</div>
+</body>
+</html>

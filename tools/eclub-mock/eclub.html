@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Club (fake)</title>
+<style>
+	* { margin: 0; box-sizing: border-box; }
+	body { font-family: system-ui, sans-serif; background: #f4f4f6; color: #111; min-height: 100dvh; display: flex; align-items: center; justify-content: center; }
+	main { text-align: center; padding: 24px; max-width: 340px; }
+	h1 { font-size: 22px; margin-bottom: 6px; }
+	p { font-size: 13px; color: #666; margin-bottom: 20px; }
+	#state { font-weight: 600; color: #111; }
+	button { display: block; width: 100%; padding: 12px; margin-top: 10px; border: 0; border-radius: 10px; background: #111; color: #fff; font-size: 14px; cursor: pointer; }
+	button.secondary { background: #e5e5ea; color: #111; }
+	.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+	<h1>e-Club <small>fake</small></h1>
+	<p>estado: <span id="state">inicializando…</span></p>
+
+	<div id="actions" class="hidden">
+		<button id="btnBack">Sair (NAVIGATE_BACK_TO_SUPER_APP)</button>
+		<button id="btnError" class="secondary">Disparar ECLUB_ERROR</button>
+	</div>
+</main>
+
+<script>
+// Guest fake do e-Club: implementa o lado deles do protocolo (§4/§5)
+// pra validar nossa host page + tela do app de ponta a ponta.
+(function () {
+	const SOURCE = 'host-eclub-bridge';
+	const scenario = new URLSearchParams(location.search).get('scenario') || 'ok';
+
+	const stateEl = document.getElementById('state');
+	const actions = document.getElementById('actions');
+
+	function send(name, data) {
+		const envelope = { source: SOURCE, name: name };
+		if (data) envelope.data = data;
+
+		parent.postMessage(envelope, '*');
+	}
+
+	window.addEventListener('message', function (event) {
+		const msg = event.data;
+		if (!msg || msg.source !== SOURCE || msg.name !== 'HOST_AUTH') return;
+
+		if (!msg.data || typeof msg.data.token !== 'string') {
+			stateEl.textContent = 'HOST_AUTH inválido';
+			send('ECLUB_AUTH_FAILED', { error: 'Payload de HOST_AUTH inválido', code: 'INVALID_TOKEN' });
+			return;
+		}
+
+		if (scenario === 'auth_failed') {
+			stateEl.textContent = 'autenticação recusada';
+			send('ECLUB_AUTH_FAILED', { error: 'Token rejeitado pelo backend (mock)', code: 'INVALID_TOKEN' });
+			return;
+		}
+
+		stateEl.textContent = 'autenticado ✔';
+		actions.classList.remove('hidden');
+		send('ECLUB_AUTHENTICATED', { userRef: 'mock-user-1' });
+
+		if (scenario === 'error') {
+			setTimeout(function () {
+				send('ECLUB_ERROR', { message: 'Falha crítica simulada no e-Club', code: 'MOCK' });
+			}, 2000);
+		}
+	});
+
+	document.getElementById('btnBack').addEventListener('click', function () {
+		send('ECLUB_NAVIGATE_BACK_TO_SUPER_APP');
+	});
+
+	document.getElementById('btnError').addEventListener('click', function () {
+		send('ECLUB_ERROR', { message: 'Erro disparado manualmente', code: 'MANUAL' });
+	});
+
+	if (scenario === 'silent') {
+		stateEl.textContent = 'silêncio (testa timeout de 15 s do app)';
+		return;
+	}
+
+	stateEl.textContent = 'pronto, aguardando HOST_AUTH…';
+	send('ECLUB_READY');
+})();
+</script>
+</body>
+</html>
