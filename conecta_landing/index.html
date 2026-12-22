@@ -294,6 +294,28 @@ h2,h3{font-family:'Montserrat',sans-serif;font-weight:700;text-transform:upperca
 .field label{font-size:13px;font-weight:700;letter-spacing:.2px;}
 .field input,.field select{font-family:inherit;font-size:15px;padding:14px 16px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:none;transition:border-color .25s,box-shadow .25s;appearance:none;}
 .field select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;}
+/* Seletor de unidade com busca (iniciarSeletor). Mesmo traço do select. */
+.seletor{position:relative;}
+.seletor-botao{width:100%;display:flex;align-items:center;text-align:left;font-family:inherit;font-size:15px;padding:14px 44px 14px 16px;border:1.5px solid var(--line);border-radius:13px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/16px no-repeat;color:var(--ink);cursor:pointer;outline:none;transition:border-color .25s,box-shadow .25s;}
+.seletor-botao:focus-visible{border-color:var(--black);box-shadow:0 0 0 4px rgba(219,180,44,.35);}
+.seletor-botao.invalid{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(219,180,44,.45);}
+.seletor-valor{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.seletor-valor.vazio{color:var(--gray);}
+.seletor.aberto .seletor-botao{border-color:var(--black);border-radius:13px 13px 0 0;box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E");}
+.seletor-painel{border:1.5px solid var(--black);border-top:0;border-radius:0 0 13px 13px;background:#fff;padding:10px;box-shadow:0 14px 30px rgba(32,32,32,.10);}
+.field input.seletor-busca{width:100%;padding:11px 14px 11px 40px;border-radius:10px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234D4D4D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") left 13px center/16px no-repeat;border-color:transparent;}
+.field input.seletor-busca:focus{background-color:#fff;}
+.field input.seletor-busca::-webkit-search-cancel-button{cursor:pointer;}
+.seletor-lista{position:relative;list-style:none;margin:8px 0 0;padding:0;max-height:290px;overflow-y:auto;overscroll-behavior:contain;}
+.seletor-grupo{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gray);padding:12px 12px 5px;}
+.seletor-grupo:first-child{padding-top:4px;}
+.seletor-opcao{font-size:14.5px;padding:10px 12px;border-radius:9px;cursor:pointer;color:var(--ink);}
+.seletor-opcao.ativa{background:var(--soft);}
+.seletor-opcao[aria-selected="true"]{font-weight:700;background:#F5ECC9;}
+.seletor-vazio{margin:0;padding:14px 12px 6px;font-size:13.5px;font-weight:600;color:var(--gray);}
+/* O <select> real: invisível, fora do tab, mas focável por código (a
+   validação chama .focus() nele, e o seletor repassa para o botão). */
+.seletor-nativo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%);}
 .field input:focus,.field select:focus{border-color:var(--black);box-shadow:0 0 0 4px rgba(219,180,44,.35);}
 .field input.invalid,.field select.invalid{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(219,180,44,.45);}
 .form-submit{margin-top:28px;}
@@ -302,6 +324,8 @@ h2,h3{font-family:'Montserrat',sans-serif;font-weight:700;text-transform:upperca
 /* falha no envio: o formulário continua preenchido para o cliente tentar de novo */
 .form-erro{display:none;margin-top:16px;border-radius:13px;padding:13px 17px;font-size:14px;font-weight:600;background:#FDECEC;color:#8A1C1C;border:1.5px solid #F3C6C6;}
 .form-erro.visible{display:block;}
+/* Mensagem do campo com problema, logo abaixo dele (marcarCampo). */
+.field-msg{margin:0;font-size:12.5px;font-weight:600;line-height:1.4;color:#8A1C1C;}
 /* confirmação */
 .confirm{display:none;text-align:center;padding:20px 0;}
 .confirm.visible{display:block;animation:panelIn .5s var(--ease);}
@@ -899,8 +923,28 @@ h2,h3{font-family:'Montserrat',sans-serif;font-weight:700;text-transform:upperca
               <input id="fCidade" type="text" placeholder="Sua cidade e UF">
             </div>
             <div class="field full">
-              <label for="fLoja">Unidade MotoChefe para atendimento</label>
-              <select id="fLoja"></select>
+              <label id="fLojaLabel" for="fLoja">Unidade MotoChefe para atendimento</label>
+              <!-- Seletor com busca dentro (iniciarSeletor). O <select> abaixo
+                   fica invisível e continua sendo o que vai no lead. -->
+              <div class="seletor" id="seletorLoja">
+                <button type="button" class="seletor-botao" id="fLojaBotao"
+                        aria-haspopup="listbox" aria-expanded="false"
+                        aria-labelledby="fLojaLabel fLojaValor">
+                  <span class="seletor-valor vazio" id="fLojaValor">Selecione a unidade…</span>
+                </button>
+                <div class="seletor-painel" id="fLojaPainel" hidden>
+                  <input id="fLojaBusca" class="seletor-busca" type="search"
+                         placeholder="Buscar por bairro, cidade ou nome"
+                         role="combobox" aria-label="Buscar unidade"
+                         aria-expanded="true" aria-controls="fLojaLista"
+                         aria-autocomplete="list" autocomplete="off"
+                         enterkeyhint="go">
+                  <ul class="seletor-lista" id="fLojaLista" role="listbox"
+                      aria-labelledby="fLojaLabel"></ul>
+                  <p class="seletor-vazio" id="fLojaVazio" hidden>Nenhuma unidade encontrada. Tente o bairro ou a cidade.</p>
+                </div>
+              </div>
+              <select id="fLoja" class="seletor-nativo" tabindex="-1" aria-hidden="true"></select>
             </div>
           </div>
           <div class="form-warn">
@@ -1188,14 +1232,14 @@ const DOCS = {
 };
 
 /* ---------- Controlador (rodapé exigido pelo jurídico) ----------
-   endereco e emailPrivacidade ainda não vieram do jurídico/administrativo.
+   endereco ainda não veio do jurídico/administrativo.
    Vazio = a frase correspondente não é impressa. */
 const CONTROLADOR = {
   razaoSocial:'QPA DISTRIBUIÇÃO LTDA',
   nomeFantasia:'MOTOCHEFE BRASIL',
   cnpj:'53.780.554/0001-15',
   endereco:'',           // PENDENTE
-  emailPrivacidade:''    // PENDENTE — canal de exercício de direitos (LGPD)
+  emailPrivacidade:'ti@motochefebrasil.com.br'  // canal do encarregado (Jurídico da MotoChefe Brasil), decisão de 22/12/2026
 };
 
 /* @@FOTOS-INICIO@@ — gerado por build-fotos-modelos.py, nao editar a mao */
@@ -1276,6 +1320,9 @@ const STORES = {
 
 /* [] = ainda não carregou (ou a API falhou) → o select cai no STORES. */
 let LOJAS = [];
+/* O seletor com busca que veste o <select> (iniciarSeletor). null até o
+   script terminar de carregar — o renderLojas() do primeiro render vem antes. */
+let SELETOR = null;
 
 async function carregarLojas(){
   const ctrl = new AbortController();
@@ -1609,6 +1656,165 @@ function renderLojas(){
   if(anterior && lj.querySelector('option[value="'+CSS.escape(anterior)+'"]')){
     lj.value = anterior;
   }
+  if(SELETOR) SELETOR.atualizar();
+}
+
+/* ---------- Seletor de unidade com busca ----------
+   Com ~100 revendas, rolar um <select> não dá — e o nativo não aceita campo
+   de busca dentro. Este seletor é só a CARA do <select id="fLoja">, que segue
+   existindo (invisível) como fonte da verdade: o envio lê dele o value
+   (loja_id) e o dataset.rotulo (loja_texto), e a validação liga o .invalid
+   nele. Aqui a lista é espelhada dele, filtrada pela busca, e a escolha volta
+   para ele.
+
+   A lista abre DENTRO do fluxo, empurrando o formulário para baixo: o
+   .form-shell tem overflow:hidden e cortaria um painel flutuante.
+
+   Busca: cada palavra tem que aparecer no nome OU na cidade, sem acento e em
+   qualquer ordem — "barra rio" acha "MotoChefe Rio Barra", "niteroi" acha
+   "Niterói". */
+const semAcento = s => String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+
+function casaBusca(termos, ...textos){
+  if(!termos.length) return true;
+  const alvo = semAcento(textos.join(' '));
+  return termos.every(t=>alvo.includes(t));
+}
+
+function iniciarSeletor(){
+  const nativo = document.getElementById('fLoja');
+  const raiz   = document.getElementById('seletorLoja');
+  if(!nativo || !raiz) return null;
+  const botao  = document.getElementById('fLojaBotao');
+  const valor  = document.getElementById('fLojaValor');
+  const painel = document.getElementById('fLojaPainel');
+  const busca  = document.getElementById('fLojaBusca');
+  const lista  = document.getElementById('fLojaLista');
+  const vazio  = document.getElementById('fLojaVazio');
+  let opcoes = [];   // os <li role="option"> visíveis, na ordem da tela
+  let ativa = -1;    // qual está destacada (teclado/mouse)
+
+  const aberto = ()=>!painel.hidden;
+
+  function atualizarBotao(){
+    const o = nativo.selectedOptions[0];
+    const r = o && o.value ? o.textContent : '';
+    valor.textContent = r || 'Selecione a unidade…';
+    valor.classList.toggle('vazio', !r);
+    botao.classList.toggle('invalid', nativo.classList.contains('invalid'));
+  }
+
+  function marcar(i, rolar){
+    if(opcoes[ativa]) opcoes[ativa].classList.remove('ativa');
+    ativa = i;
+    const li = opcoes[i];
+    if(!li){ busca.removeAttribute('aria-activedescendant'); return; }
+    li.classList.add('ativa');
+    busca.setAttribute('aria-activedescendant', li.id);
+    // Rola só a LISTA (scrollIntoView arrastaria a página junto).
+    if(rolar){
+      if(li.offsetTop < lista.scrollTop) lista.scrollTop = li.offsetTop - 30;
+      else if(li.offsetTop + li.offsetHeight > lista.scrollTop + lista.clientHeight)
+        lista.scrollTop = li.offsetTop + li.offsetHeight - lista.clientHeight;
+    }
+  }
+
+  function montarLista(){
+    const termos = semAcento(busca.value).split(/\s+/).filter(Boolean);
+    lista.innerHTML = '';
+    opcoes = [];
+    ativa = -1;
+    [...nativo.querySelectorAll('optgroup')].forEach(g=>{
+      const itens = [...g.children].filter(o=>casaBusca(termos, o.textContent, g.label));
+      if(!itens.length) return;
+      const cab = document.createElement('li');
+      cab.className = 'seletor-grupo';
+      cab.setAttribute('role', 'presentation');
+      cab.textContent = g.label;
+      lista.appendChild(cab);
+      itens.forEach(o=>{
+        const li = document.createElement('li');
+        li.className = 'seletor-opcao';
+        li.id = 'fLojaOpc' + opcoes.length;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', String(o.value === nativo.value));
+        li.dataset.valor = o.value;
+        li.textContent = o.textContent;
+        lista.appendChild(li);
+        opcoes.push(li);
+      });
+    });
+    vazio.hidden = opcoes.length > 0;
+    // Destaca a já escolhida, se ela está na lista; senão a primeira — assim
+    // Enter logo depois de digitar pega o primeiro resultado.
+    const i = termos.length ? -1 : opcoes.findIndex(li=>li.dataset.valor === nativo.value);
+    marcar(i >= 0 ? i : (opcoes.length ? 0 : -1), true);
+  }
+
+  function abrir(texto){
+    if(aberto()) return;
+    painel.hidden = false;
+    raiz.classList.add('aberto');
+    botao.setAttribute('aria-expanded', 'true');
+    busca.value = texto || '';
+    montarLista();
+    busca.focus({preventScroll:true});
+    // No celular o teclado sobe por cima: traz o painel para a vista.
+    painel.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+
+  function fechar(focarBotao){
+    if(!aberto()) return;
+    painel.hidden = true;
+    raiz.classList.remove('aberto');
+    botao.setAttribute('aria-expanded', 'false');
+    if(focarBotao) botao.focus({preventScroll:true});
+  }
+
+  function escolher(li){
+    nativo.value = li.dataset.valor;
+    nativo.classList.remove('invalid');
+    nativo.dispatchEvent(new Event('change', {bubbles:true}));
+    atualizarBotao();
+    fechar(true);
+  }
+
+  botao.addEventListener('click', ()=> aberto() ? fechar(true) : abrir());
+  botao.addEventListener('keydown', e=>{
+    if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){ e.preventDefault(); abrir(); }
+    // Digitar com o botão focado já começa a busca com a letra.
+    else if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); abrir(e.key); }
+  });
+  busca.addEventListener('input', montarLista);
+  busca.addEventListener('keydown', e=>{
+    if(e.key === 'ArrowDown'){ e.preventDefault(); if(opcoes.length) marcar(Math.min(ativa+1, opcoes.length-1), true); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); if(opcoes.length) marcar(Math.max(ativa-1, 0), true); }
+    // Enter aqui NUNCA envia o formulário: escolhe a destacada.
+    else if(e.key === 'Enter'){ e.preventDefault(); if(opcoes[ativa]) escolher(opcoes[ativa]); }
+    else if(e.key === 'Escape'){ e.preventDefault(); fechar(true); }
+    else if(e.key === 'Tab'){ fechar(false); }
+  });
+  lista.addEventListener('click', e=>{
+    const li = e.target.closest('.seletor-opcao');
+    if(li) escolher(li);
+  });
+  lista.addEventListener('mousemove', e=>{
+    const li = e.target.closest('.seletor-opcao');
+    const i = li ? opcoes.indexOf(li) : -1;
+    if(i >= 0 && i !== ativa) marcar(i, false);
+  });
+  // Toque/clique fora fecha, sem escolher nada.
+  document.addEventListener('pointerdown', e=>{
+    if(aberto() && !raiz.contains(e.target)) fechar(false);
+  });
+  // A validação do envio e o <label for> focam o select invisível: repassa.
+  nativo.addEventListener('focus', ()=>botao.focus());
+  // A validação liga/desliga .invalid no select: espelha no botão.
+  new MutationObserver(atualizarBotao).observe(nativo, {attributes:true, attributeFilter:['class']});
+
+  return {
+    atualizar(){ atualizarBotao(); if(aberto()) montarLista(); }
+  };
 }
 
 /* ---------- Seleção de modelo ---------- */
@@ -1738,6 +1944,80 @@ mask(document.getElementById('fCpf'), v=>v.slice(0,11).replace(/(\d{3})(\d)/,'$1
 mask(document.getElementById('fWhats'), v=>{v=v.slice(0,11);return v.length>10?v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');});
 mask(document.getElementById('fCep'), v=>v.slice(0,8).replace(/(\d{5})(\d)/,'$1-$2'));
 
+/* ---------- Validação campo a campo ----------
+   As regras são as mesmas do leadSchema da oficina_api (inclusive o regex de
+   e-mail do zod): o que passa aqui passa lá, e o que reprova lá já teria
+   reprovado aqui com a mesma frase. */
+const CAMPOS_DO_FORM = ['fModelo','fNome','fCpf','fWhats','fEmail','fCep','fCidade','fLoja'];
+const CAMPO_DO_LEAD = {produto_slug:'fModelo',nome:'fNome',cpf:'fCpf',whatsapp:'fWhats',
+                       email:'fEmail',cep:'fCep',cidade:'fCidade',loja_id:'fLoja',loja_texto:'fLoja'};
+const EMAIL_OK = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i;
+
+function cpfValido(v){
+  const d = String(v||'').replace(/\D/g,'');
+  if(d.length!==11 || /^(\d)\1{10}$/.test(d)) return false;
+  const dv = ate=>{let s=0;for(let i=0;i<ate;i++)s+=Number(d[i])*(ate+1-i);return (s*10%11)%10;};
+  return dv(9)===Number(d[9]) && dv(10)===Number(d[10]);
+}
+
+function validarCampo(id){
+  const v = document.getElementById(id).value.trim();
+  const n = v.replace(/\D/g,'').length;
+  switch(id){
+    case 'fModelo': return v ? '' : 'Escolha o modelo de interesse.';
+    case 'fNome':   return v ? '' : 'Informe seu nome completo.';
+    case 'fCpf':    return !v ? 'Informe seu CPF.' : cpfValido(v) ? '' : 'CPF inválido. Confira os números.';
+    case 'fWhats':  return !v ? 'Informe seu WhatsApp com DDD.' : n>=10 ? '' : 'WhatsApp incompleto. Coloque o DDD e o número.';
+    case 'fEmail':  return !v ? 'Informe seu e-mail.' : EMAIL_OK.test(v) ? '' : 'E-mail inválido. Confira se digitou certo.';
+    case 'fCep':    return !v ? 'Informe seu CEP.' : n===8 ? '' : 'CEP incompleto. Ele tem 8 números.';
+    case 'fCidade': return v ? '' : 'Informe sua cidade.';
+    case 'fLoja':   return v ? '' : 'Escolha a unidade de atendimento.';
+  }
+  return '';
+}
+
+function marcarCampo(id,msg){
+  const el = document.getElementById(id);
+  const campo = el.closest('.field');
+  let m = campo.querySelector('.field-msg');
+  if(!m){
+    m = document.createElement('p');
+    m.className = 'field-msg';
+    m.id = id+'Msg';
+    campo.appendChild(m);
+  }
+  m.textContent = msg;
+  el.classList.add('invalid');
+  el.setAttribute('aria-invalid','true');
+  el.setAttribute('aria-describedby', m.id);
+  if(id==='fLoja') document.getElementById('fLojaBotao').setAttribute('aria-describedby', m.id);
+}
+
+function limparCampo(id){
+  const el = document.getElementById(id);
+  const m = el.closest('.field').querySelector('.field-msg');
+  if(m) m.remove();
+  el.classList.remove('invalid');
+  el.removeAttribute('aria-invalid');
+  el.removeAttribute('aria-describedby');
+  if(id==='fLoja') document.getElementById('fLojaBotao').removeAttribute('aria-describedby');
+}
+
+function limparCampos(){ CAMPOS_DO_FORM.forEach(limparCampo); }
+
+// Corrigiu, a marca sai na hora; o texto de cima some quando não sobra erro.
+CAMPOS_DO_FORM.forEach(id=>{
+  const el = document.getElementById(id);
+  const aoMudar = ()=>{
+    if(!el.classList.contains('invalid') || validarCampo(id)) return;
+    limparCampo(id);
+    if(!document.querySelector('#leadForm .field-msg'))
+      document.getElementById('formErro').classList.remove('visible');
+  };
+  el.addEventListener('input', aoMudar);
+  el.addEventListener('change', aoMudar);
+});
+
 /* ---------- Envio do lead ----------
    Grava de verdade em conecta_leads via POST /api/v1/conecta/leads.
    `parceiro_slug` é o ?parceiro= da URL: é por ele que o banco identifica de
@@ -1750,15 +2030,17 @@ document.getElementById('leadForm').addEventListener('submit',async e=>{
   const falhar = msg=>{erroBox.textContent=msg;erroBox.classList.add('visible');};
   erroBox.classList.remove('visible');
 
-  const required = ['fModelo','fNome','fCpf','fWhats','fEmail','fCep','fCidade','fLoja'];
-  let ok = true;
-  required.forEach(id=>{
-    const el=f(id);
-    const bad = !el.value.trim();
-    el.classList.toggle('invalid',bad);
-    if(bad) ok=false;
-  });
-  if(!ok){f(required.find(id=>!f(id).value.trim())).focus();return;}
+  // Cada campo diz o que está errado embaixo dele. Antes só a borda ficava
+  // amarela, sem texto, e no celular o cliente não via o que corrigir.
+  limparCampos();
+  const erros = CAMPOS_DO_FORM.map(id=>[id, validarCampo(id)]).filter(([,msg])=>msg);
+  if(erros.length){
+    erros.forEach(([id,msg])=>marcarCampo(id,msg));
+    falhar(erros.length===1 ? erros[0][1]
+          : 'Faltam '+erros.length+' informações. Confira os campos destacados acima.');
+    f(erros[0][0]).focus();
+    return;
+  }
 
   // LGPD: os dois aceites obrigatórios são independentes — cada um barra o
   // envio sozinho e cada um acende só a própria linha. O de marketing é
@@ -1842,9 +2124,18 @@ document.getElementById('leadForm').addEventListener('submit',async e=>{
     });
     const corpo = await r.json().catch(()=>({}));
     if(!r.ok){
-      falhar(r.status===429
-        ? 'Muitas tentativas em sequência. Aguarde um instante e envie de novo.'
-        : (corpo.error||'Não foi possível registrar seu interesse. Confira os dados e tente de novo.'));
+      if(r.status===429){
+        falhar('Muitas tentativas em sequência. Aguarde um instante e envie de novo.');
+        return;
+      }
+      // A API diz qual campo reprovou (`campo`). API antiga só manda `issues`:
+      // o primeiro path serve igual.
+      const campo = corpo.campo || (corpo.issues && corpo.issues[0] && corpo.issues[0].path[0]);
+      const id = CAMPO_DO_LEAD[campo];
+      const msg = (corpo.error && corpo.error!=='Dados inválidos') ? corpo.error
+                : 'Não foi possível registrar seu interesse. Confira os dados e tente de novo.';
+      if(id){ marcarCampo(id,msg); f(id).focus(); }
+      falhar(msg);
       return;
     }
     resposta = corpo.data||{};
@@ -1882,6 +2173,10 @@ carregarParceria(chaveParceria).then(p=>{ if(p){ partner = p; renderPage(); } })
 // Unidades de retirada: chamada própria, independente da parceria. Se demorar
 // ou falhar, o select fica no fallback estático em vez de vazio.
 carregarLojas().then(l=>{ if(l.length){ LOJAS = l; renderLojas(); } });
+
+// Seletor com busca por cima do <select> das unidades (ver iniciarSeletor).
+SELETOR = iniciarSeletor();
+if(SELETOR) SELETOR.atualizar();
 
 // faixa de frases do stats: duplica o conteúdo para o loop infinito
 document.querySelectorAll('.tape-track').forEach(t=>{t.innerHTML += t.innerHTML;});
